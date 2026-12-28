@@ -20,6 +20,7 @@ exactly **one KMS-verified bit** — pass or fail.
 | **Live app (demo + public verifier)** | **https://wangchenghaois.github.io/blindledger/** |
 | **Wallet-free verification page** | **https://wangchenghaois.github.io/blindledger/#/verify/1** |
 | **Demo video (2:43 · 1080p · English)** | **https://wangchenghaois.github.io/blindledger/video/** — direct file: [blindledger-demo.mp4](https://wangchenghaois.github.io/blindledger/video/blindledger-demo.mp4) |
+| **X thread (posted)** | https://x.com/ylxsw413/status/2137438325170655478 |
 | **Source code** | https://github.com/wangchenghaois/blindledger |
 | **Contract (BSC testnet, chainId 97)** | [`0x71d391d58e4bf077f76c2e449bae1bb75324a129`](https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129) — **BscScan Source Code Verified · Exact Match** |
 | **Lender gate example (`AttestationGate`)** | [`0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef`](https://testnet.bscscan.com/address/0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef) |

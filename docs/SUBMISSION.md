@@ -1,7 +1,7 @@
 # HackQuest submission copy — BlindLedger (Zama track)
 
-Use this as the source text for the HackQuest submission form. The video is published; the only remaining
-placeholder is the X thread URL once the thread is posted from the project X account.
+Reference copy of the HackQuest submission for the BNB Privacy Hackathon (submitted 2026-12-28; video hosted,
+X thread posted, form submitted with the track **Zama — Confidential Onchain Finance**).
 
 ## Fields
 
@@ -12,7 +12,7 @@ placeholder is the X thread URL once the thread is posted from the project X acc
 | **Track** | Zama — Confidential Onchain Finance |
 | **Codebase** | https://github.com/wangchenghaois/blindledger |
 | **App website** | https://wangchenghaois.github.io/blindledger/ |
-| **X post / thread** | `[X THREAD URL after posting — ready-to-post thread in docs/X_THREAD.md]` |
+| **X post / thread** | https://x.com/ylxsw413/status/2137438325170655478 (12 short posts, ≤ 280 chars each — see `docs/X_THREAD.md`) |
 | **Demo video (2:43, 1080p, English)** | https://wangchenghaois.github.io/blindledger/video/ · direct MP4: https://wangchenghaois.github.io/blindledger/video/blindledger-demo.mp4 |
 | **Contract (BSC testnet, chainId 97)** | `0x71d391d58e4bf077f76c2e449bae1bb75324a129` — https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129 |
 | **Team** | wangchenghaois (builder) · AI coding agent as co-builder |
@@ -91,6 +91,7 @@ without numbers. Unaudited testnet prototype; no real funds involved.
 
 ## Links for judges
 
+- X thread: https://x.com/ylxsw413/status/2137438325170655478
 - Demo video (2:43): https://wangchenghaois.github.io/blindledger/video/ (MP4: https://wangchenghaois.github.io/blindledger/video/blindledger-demo.mp4)
 - Live app: https://wangchenghaois.github.io/blindledger/
 - Verify page: https://wangchenghaois.github.io/blindledger/#/verify/1 (try Fund #1 and Fund #4)

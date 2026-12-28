@@ -1,92 +1,116 @@
-# BlindLedger — X thread (ready to post)
+# BlindLedger — X thread (posted)
 
-**Before posting**
-- The 2:43 demo video is live at **https://wangchenghaois.github.io/blindledger/video/** (MP4: `https://wangchenghaois.github.io/blindledger/video/blindledger-demo.mp4`) — it is already linked in tweet 1/8. Attaching the MP4 to tweet 1 is optional (X may compress a 35 MB file).
-- Tag **@zama @BNBCHAIN @HackQuest_** and use **#ZamaDeveloperProgram**. Add 2–3 screenshots: the hero, the decrypted
-  totals/PASS cards, and the ACL refusal box (ready-made 1280×720 images are in `docs/hackquest/`).
-- Keep all links exactly as below so judges land on the right pages.
+**Live thread:** https://x.com/ylxsw413/status/2137438325170655478
+**Posted:** 2026-12-28 from [@ylxsw413](https://x.com/ylxsw413) · 12 posts · every post ≤ 280 characters (free account, no Premium)
+**Tags used in the final post:** @HackQuest_ @BNBCHAIN @zama · #ZamaDeveloperProgram
+
+> The thread was written for X's 280-character limit because the account is not upgraded: the earlier long-form
+> draft was split and tightened into the 12 short posts below. Character counts are X's own counter after posting/filling.
+> Optional media if re-posting: 2–3 images from `docs/hackquest/` (hero, decrypted totals/PASS, ACL refusal box).
 
 ---
 
-**1/8** 🧵
-A private credit fund wants to borrow on-chain. Its lender needs proof it's solvent. Publishing the balance sheet
-leaks every position, counterparty and trade size forever.
+## Posted thread (copy)
 
-Meet **BlindLedger** — confidential solvency attestations for private funds on @BNBCHAIN, built with @zama FHEVM.
+**1/12** (278/280)
+> 🧵 A private credit fund wants to borrow on-chain. Lenders need proof it's solvent — publishing the balance sheet would leak every position and counterparty forever.
+>
+> BlindLedger: confidential solvency attestations on @BNBCHAIN with @zama FHEVM.
+>
+> 🎥 https://wangchenghaois.github.io/blindledger/video/
 
-Rules are public. Numbers stay encrypted. One verified bit goes public.
+**2/12** (258/280)
+> The problem: on a public chain, "prove your books" means "publish your books".
+>
+> So funds stay off-chain and lenders trust a PDF — something no smart contract can consume.
+>
+> BlindLedger gives lenders a verifiable on-chain signal without opening the books.
 
-🎥 2:43 demo video: https://wangchenghaois.github.io/blindledger/video/
-🔗 Live demo (no wallet needed): https://wangchenghaois.github.io/blindledger/
+**3/12** (229/280)
+> How it works:
+>
+> 🔐 Whitelisted custodians encrypt 3 asset buckets in the browser (Zama public key + input proof). The manager encrypts total liabilities.
+>
+> ⛓️ The chain stores only ciphertext handles — never plaintext amounts.
 
-**2/8**
-The problem: on a public chain, "prove your books" means "publish your books".
+**4/12** (276/280)
+> attest() does math it cannot read:
+>
+> • total assets & liquid assets from encrypted lines
+> • solvency: assets ≥ liabilities
+> • liquidity: cash + liquid securities ≥ floor × liabilities
+> • concentration: no custodian > cap × assets
+>
+> All via FHE add / mul / ge / le / and.
 
-So funds stay off-chain and lenders trust a PDF. Other contracts can't consume a PDF.
+**5/12** (228/280)
+> publish() reveals exactly ONE bit: the overall verdict.
+>
+> The KMS signs it; the contract verifies the signature on-chain with FHE.checkSignatures and stores it.
+>
+> Then any protocol can call isCompliant(fundId) — a plain view call.
 
-BlindLedger gives lenders a verifiable on-chain signal without opening the books.
+**6/12** (265/280)
+> Who can decrypt what:
+>
+> 🔒 A custodian's lines → that custodian only (not manager, auditor or public)
+> 🔒 Buckets, totals, 3 sub-checks → manager + auditor, after attest()
+> 🌍 Public → name, thresholds, participants, timestamps + after publish: 1 PASS/FAIL bit
 
-**3/8**
-How it works:
+**7/12** (228/280)
+> Access is enforced by Zama's on-chain ACL + KMS — not by a frontend toggle.
+>
+> Open the live demo (no wallet, 5 testnet burner roles) and press "Try decrypt" on a custodian line. Watch the KMS refuse.
+>
+> https://wangchenghaois.github.io/blindledger/
 
-1️⃣ Whitelisted custodians encrypt 3 asset buckets in the browser (Zama public key + input proof). The manager
-encrypts total liabilities. The chain stores only `euint64` ciphertext handles.
+**8/12** (250/280)
+> Live on BNB testnet:
+>
+> 📄 Verified contract: https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129
+> 🏦 Fund #1 Northwind Credit Fund I → PASS
+> 🏦 Fund #2 Meridian Trade Finance SPV → PASS
+> 🎬 Fund #4 Harbour Bridge II → PASS (recorded live)
+> 🧪 Fund #3 → Setup, for you to try
 
-2️⃣ `attest()` does math it cannot read: encrypted totals, then three policy checks via FHE — solvency
-(assets ≥ liabilities), liquidity (cash + liquid ≥ floor × liabilities), concentration (no custodian >
-cap × assets).
+**9/12** (267/280)
+> A lender doesn't have to read any of it.
+>
+> AttestationGate, an example lender contract, reads the verdict: checkBorrow(1) → allowed, checkBorrow(4) → allowed, checkBorrow(3) → denied (no published attestation).
+>
+> Wallet-free Verify page: https://wangchenghaois.github.io/blindledger/#/verify/1
 
-3️⃣ `publish()` reveals exactly ONE bit: the overall verdict. The KMS signs it; the contract verifies the
-signature on-chain (`FHE.checkSignatures`) and stores it. Any protocol can now call `isCompliant(fundId)`.
+**10/12** (276/280)
+> Honest limits:
+>
+> • addresses, roles & timing are public; only amounts are encrypted
+> • inputs are self-reported — the contract proves arithmetic, not custody
+> • ACL grants for shared handles can't be revoked
+> • unaudited testnet prototype; burner keys hold no real value
 
-**4/8**
-What stays encrypted — and who can decrypt it:
+**11/12** (278/280)
+> In the repo:
+>
+> • 2 Solidity contracts: registry + AttestationGate lender example
+> • 22 Hardhat tests on Zama's FHEVM stack (policy logic, ACL refusals, forged-proof rejection)
+> • React + @zama-fhe/sdk app, no-wallet Demo Mode, wallet-free verifier
+>
+> https://github.com/wangchenghaois/blindledger
 
-🔒 Each custodian's asset lines → only that custodian (not the manager, not the auditor, not the public)
-🔒 Buckets, total assets, liquid assets, total liabilities, 3 sub-checks → manager + auditor only
-🌍 Public → fund name, policy thresholds, participants, timestamps, and after publish: PASS/FAIL
+**12/12** (273/280)
+> Why confidentiality matters: no custodian shows positions to the manager, no balance sheet goes public — yet lenders get a KMS-verified, composable answer on-chain.
+>
+> Rules public. Numbers encrypted. One verified bit.
+>
+> @HackQuest_ @BNBCHAIN @zama #ZamaDeveloperProgram
 
-Access is enforced by Zama's on-chain ACL and KMS — not a frontend toggle. Try the "Try decrypt" buttons and
-watch the KMS refuse.
+---
 
-**5/8**
-Live on BNB Smart Chain testnet — all of this is real:
+## Links in the thread
 
-📄 Contract (verified, Exact Match on BscScan): https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129
-🏦 Fund #1 "Northwind Credit Fund I" → attested, published: **PASS** (`isCompliant(1) → true`)
-🏦 Fund #2 "Meridian Trade Finance SPV" → full flow completed live through the web app: **PASS**
-🎬 Fund #4 "Harbour Bridge Trade Finance SPV II" → the whole flow executed live on camera for the demo video: **PASS** (`isCompliant(4) → true`)
-🧪 Fund #3 → left in Setup so you can run the whole flow yourself in Demo Mode
-🔌 `AttestationGate` (lender example, `0x4757…73ef`): `checkBorrow(1) → allowed`, `checkBorrow(4) → allowed`, `checkBorrow(3) → denied — no published attestation`
-
-Every tx hash: https://github.com/wangchenghaois/blindledger/blob/main/docs/EVIDENCE.md
-
-**6/8**
-What's in the repo:
-• 2 Solidity contracts: BlindLedgerAttestation (Solidity 0.8.27 + @fhevm/solidity 0.14.9 on Zama's `bscTestnet` config) + AttestationGate (lender integration example)
-• 22 Hardhat 3 tests on the FHEVM stack — policy logic, threshold edges, ACL refusals, input-proof binding, forged-verdict rejection, lender gate allow/deny/stale
-• Static React app (Vite + viem + @zama-fhe/sdk) — Demo Mode, role panels, live decrypts, wallet-free public verifier with live gate check
-• Deploy / seed / evidence scripts, CI + GitHub Pages workflow
-
-https://github.com/wangchenghaois/blindledger
-
-**7/8**
-What we're honest about:
-
-• Addresses, roles and timing are public — only amounts are encrypted.
-• Inputs are self-reported; the contract proves arithmetic over submissions, not real-world custody.
-• ACL grants can't be revoked for handles already shared; the auditor is frozen at attest time.
-• Publishing a bit is a fact about a public policy; strict thresholds themselves reveal something.
-• Unaudited testnet prototype. Demo burner keys are testnet-only, no real value.
-
-**8/8**
-Why confidentiality is the product: no custodian hands its positions to the manager, no balance sheet goes
-public, and the lender still gets a KMS-verified, composable answer on-chain.
-
-Rules public. Numbers encrypted. One verified bit.
-
-Try it → https://wangchenghaois.github.io/blindledger/
-Verify → https://wangchenghaois.github.io/blindledger/#/verify/1
-Code → https://github.com/wangchenghaois/blindledger
-
-Built for the BNB Privacy Hackathon · @zama track · #ZamaDeveloperProgram @BNBCHAIN @HackQuest_
+- Video (watch page): https://wangchenghaois.github.io/blindledger/video/ — MP4: https://wangchenghaois.github.io/blindledger/video/blindledger-demo.mp4
+- Live demo: https://wangchenghaois.github.io/blindledger/
+- Verify page: https://wangchenghaois.github.io/blindledger/#/verify/1
+- Code: https://github.com/wangchenghaois/blindledger
+- Contract (BscScan, verified): https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129
+- Evidence: https://github.com/wangchenghaois/blindledger/blob/main/docs/EVIDENCE.md

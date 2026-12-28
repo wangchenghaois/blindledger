@@ -10,7 +10,7 @@ The HackQuest **project profile** fields (separate from the final submission for
 | 技术标签 (≤ 8) | Built-in: `React`, `Web3`, `Solidity`, `Node` — add custom: `Hardhat`, `Viem`, `Zama FHEVM`, `TypeScript` |
 | MVP 链接 | `https://wangchenghaois.github.io/blindledger/` |
 | 项目链接 | `https://github.com/wangchenghaois/blindledger` |
-| 推特链接 | After posting the X thread: the thread URL. Until then your X profile `https://x.com/<handle>` or leave blank. |
+| 推特链接 | `https://x.com/ylxsw413/status/2137438325170655478` (posted 2026-12-28; 12-post thread, see `docs/X_THREAD.md`) |
 | 钱包 | Connect `0x47193859ec1a551543f5D70B4D7Cd693731e9aaD` (BSC / BSC testnet). Never paste seed phrases or private keys anywhere. |
 | 图片 (4 × 1280×720) | `docs/hackquest/01-cover-1280x720.png`, `02-decrypted-state-1280x720.png`, `03-acl-refusal-1280x720.png`, `04-verify-gate-1280x720.png` (alt: `05-interactive-demo-1280x720.png`) |
 | 视频 · Demo / 路演 | **https://wangchenghaois.github.io/blindledger/video/** (2:43 · 1080p · English narration — shows the live app: decrypt, KMS refusal, verify page, then Fund #4 end-to-end) · direct MP4: `https://wangchenghaois.github.io/blindledger/video/blindledger-demo.mp4` — if the form wants a file upload, upload `blindledger-demo.mp4` from `web/public/video/`. |

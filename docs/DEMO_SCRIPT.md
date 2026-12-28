@@ -2,6 +2,10 @@
 
 **Open:** https://wangchenghaois.github.io/blindledger/ · Contract:
 [`0x71d391d58e4bf077f76c2e449bae1bb75324a129`](https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129)
+· **Video version (2:43):** https://wangchenghaois.github.io/blindledger/video/
+
+> Fund status today: **#1, #2 and #4 are published PASS** (Fund #4 was completed live on camera for the
+> video), and **#3 is left in Setup** so you can run the whole flow yourself with the steps below.
 
 Demo Mode uses five **testnet-only burner wallets** embedded in the app (Fund Manager, Custodian A/B/C,
 Auditor). Every click sends a real transaction to BNB Smart Chain testnet and every decryption goes

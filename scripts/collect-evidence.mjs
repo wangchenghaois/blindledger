@@ -31,11 +31,14 @@ const LABEL = {
 };
 
 const latest = await client.getBlockNumber();
-const rawLogs = await client.getLogs({
-  address: dep.address,
-  fromBlock: BigInt(dep.deployBlock),
-  toBlock: latest,
-});
+// Public RPC nodes cap eth_getLogs ranges (PublicNode: 10,000 blocks), so scan in chunks.
+const rawLogs = [];
+const CHUNK = 10_000n;
+for (let from = BigInt(dep.deployBlock); from <= latest; from += CHUNK) {
+  const to = from + CHUNK - 1n > latest ? latest : from + CHUNK - 1n;
+  const chunk = await client.getLogs({ address: dep.address, fromBlock: from, toBlock: to });
+  rawLogs.push(...chunk);
+}
 const parsed = parseEventLogs({ abi, logs: rawLogs });
 console.log(`Fetched ${rawLogs.length} raw logs (${parsed.length} decoded) up to block ${latest}`);
 
@@ -48,7 +51,7 @@ async function senderOf(hash) {
   return senderCache[hash];
 }
 
-const fundIds = [1n, 2n, 3n];
+const fundIds = [1n, 2n, 3n, 4n];
 const evidenceByFund = {};
 
 for (const fid of fundIds) {

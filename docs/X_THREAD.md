@@ -1,9 +1,9 @@
 # BlindLedger — X thread (ready to post)
 
 **Before posting**
-- Attach the 3-minute video (or put its link in tweet 1) and replace `[VIDEO LINK]` / `[YOUR HANDLE]` if needed.
+- The 2:43 demo video is live at **https://wangchenghaois.github.io/blindledger/video/** (MP4: `https://wangchenghaois.github.io/blindledger/video/blindledger-demo.mp4`) — it is already linked in tweet 1/8. Attaching the MP4 to tweet 1 is optional (X may compress a 35 MB file).
 - Tag **@zama @BNBCHAIN @HackQuest_** and use **#ZamaDeveloperProgram**. Add 2–3 screenshots: the hero, the decrypted
-  totals/PASS cards, and the ACL refusal box.
+  totals/PASS cards, and the ACL refusal box (ready-made 1280×720 images are in `docs/hackquest/`).
 - Keep all links exactly as below so judges land on the right pages.
 
 ---
@@ -16,7 +16,7 @@ Meet **BlindLedger** — confidential solvency attestations for private funds on
 
 Rules are public. Numbers stay encrypted. One verified bit goes public.
 
-🎥 [VIDEO LINK]
+🎥 2:43 demo video: https://wangchenghaois.github.io/blindledger/video/
 🔗 Live demo (no wallet needed): https://wangchenghaois.github.io/blindledger/
 
 **2/8**
@@ -55,8 +55,9 @@ Live on BNB Smart Chain testnet — all of this is real:
 📄 Contract (verified, Exact Match on BscScan): https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129
 🏦 Fund #1 "Northwind Credit Fund I" → attested, published: **PASS** (`isCompliant(1) → true`)
 🏦 Fund #2 "Meridian Trade Finance SPV" → full flow completed live through the web app: **PASS**
+🎬 Fund #4 "Harbour Bridge Trade Finance SPV II" → the whole flow executed live on camera for the demo video: **PASS** (`isCompliant(4) → true`)
 🧪 Fund #3 → left in Setup so you can run the whole flow yourself in Demo Mode
-🔌 `AttestationGate` (lender example, `0x4757…73ef`): `checkBorrow(1) → allowed`, `checkBorrow(3) → denied — no published attestation`
+🔌 `AttestationGate` (lender example, `0x4757…73ef`): `checkBorrow(1) → allowed`, `checkBorrow(4) → allowed`, `checkBorrow(3) → denied — no published attestation`
 
 Every tx hash: https://github.com/wangchenghaois/blindledger/blob/main/docs/EVIDENCE.md
 

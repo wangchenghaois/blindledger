@@ -19,6 +19,7 @@ exactly **one KMS-verified bit** — pass or fail.
 |---|---|
 | **Live app (demo + public verifier)** | **https://wangchenghaois.github.io/blindledger/** |
 | **Wallet-free verification page** | **https://wangchenghaois.github.io/blindledger/#/verify/1** |
+| **Demo video (2:43 · 1080p · English)** | **https://wangchenghaois.github.io/blindledger/video/** — direct file: [blindledger-demo.mp4](https://wangchenghaois.github.io/blindledger/video/blindledger-demo.mp4) |
 | **Source code** | https://github.com/wangchenghaois/blindledger |
 | **Contract (BSC testnet, chainId 97)** | [`0x71d391d58e4bf077f76c2e449bae1bb75324a129`](https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129) — **BscScan Source Code Verified · Exact Match** |
 | **Lender gate example (`AttestationGate`)** | [`0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef`](https://testnet.bscscan.com/address/0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef) |
@@ -30,6 +31,10 @@ exactly **one KMS-verified bit** — pass or fail.
 ---
 
 ## Try it in 3 minutes (no wallet)
+
+Prefer to watch first? The **[2:43 demo video](https://wangchenghaois.github.io/blindledger/video/)**
+walks through every step below on the live testnet app — including KMS refusals and a complete
+end-to-end run (Fund #4, recorded live, 12 real transactions).
 
 Open the live app. It starts in **Demo Mode** with five testnet-only burner wallets (Fund Manager,
 Custodian A/B/C, Auditor). Every action is a real BNB testnet transaction; decryption goes through
@@ -137,13 +142,16 @@ Full details, including what leaks and what we do **not** claim: [docs/PRIVACY_M
 - **AttestationGate (lender example):** `0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef` — source
   [verified on BscScan testnet](https://testnet.bscscan.com/address/0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef#code)
   (Exact Match). `checkBorrow(1) → (true, "ok")`, `checkBorrow(2) → (true, "ok")`,
-  `checkBorrow(3) → (false, "no published attestation")`.
+  `checkBorrow(3) → (false, "no published attestation")`, `checkBorrow(4) → (true, "ok")`.
 - **Fund #1 — Northwind Credit Fund I:** fully seeded (3 custodians, 14 txs), attested, verdict published:
   **PASS**. Policy: liquidity ≥ 80%, concentration ≤ 50%.
 - **Fund #2 — Meridian Trade Finance SPV:** completed live through the web app (encrypted submissions,
   attest, publish, finalize): **PASS**. Policy: liquidity ≥ 60%, concentration ≤ 60%.
 - **Fund #3 — Harbour Bridge Trade Finance SPV:** whitelisted custodians + auditor, left in *Setup* for
   the interactive Demo Mode walkthrough.
+- **Fund #4 — Harbour Bridge Trade Finance SPV II:** the complete flow recorded live for the demo video
+  (custodians A/B/C submit 3,000,000 / 2,000,000 / 5,000,000, manager sets 4,000,000 liabilities, attest,
+  publish, KMS proof finalized on-chain): **PASS**, `isCompliant(4) → true`.
 
 Transaction-by-transaction evidence: [docs/EVIDENCE.md](docs/EVIDENCE.md). Re-verify without a private key:
 
@@ -183,6 +191,10 @@ web/                             # Vite + React + TypeScript app (Demo Mode + pu
 docs/
   architecture.svg  ARCHITECTURE.md  PRIVACY_MODEL.md  LIMITATIONS.md  EVIDENCE.md
   DEMO_SCRIPT.md    VIDEO_SCRIPT.md  X_THREAD.md       SUBMISSION.md   screenshots/
+web/public/video/
+  index.html                     # watch page: https://wangchenghaois.github.io/blindledger/video/
+  blindledger-demo.mp4           # 2:43 · 1080p · English narration
+  poster.jpg
 ```
 
 ## Quick start (local)
@@ -276,9 +288,9 @@ finalizePublish 381,051.
 
 | Requirement | Where |
 |---|---|
-| Functioning BSC testnet deployment + live web demo | registry `0x71d3…a129`, gate `0x4757…73ef`, live app, funds #1–#3 |
+| Functioning BSC testnet deployment + live web demo | registry `0x71d3…a129`, gate `0x4757…73ef`, live app, funds #1–#4 |
 | Smart contract + frontend code + docs | this repository, `contracts/`, `web/`, `docs/` |
-| 3-minute video pitch | [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) (recording script) |
+| 3-minute video pitch | **https://wangchenghaois.github.io/blindledger/video/** (2:43, 1080p, English narration; shot-by-shot script in [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)) |
 | X thread / article introducing the project | [docs/X_THREAD.md](docs/X_THREAD.md) |
 | Explains what stays encrypted and who can decrypt it | [docs/PRIVACY_MODEL.md](docs/PRIVACY_MODEL.md), in-app *How it works* |
 | Evidence / reproduction | [docs/EVIDENCE.md](docs/EVIDENCE.md), `npm test`, `scripts/verify-state.mjs` |

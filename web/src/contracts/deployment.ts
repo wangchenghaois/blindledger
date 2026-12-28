@@ -168,6 +168,68 @@ export const DEPLOYMENT = {
         "functionName": "setAuditor",
         "hash": "0x200a2024a7586e8843fdf86ec662a349478ce037a7a545083ddbdb0b32530a28"
       }
+    ],
+    "4": [
+      {
+        "role": "manager",
+        "functionName": "createFund",
+        "hash": "0x6697d0adb80c72432349832d572ebd2a30bb6164634b93cec53113d3cef1275a"
+      },
+      {
+        "role": "manager",
+        "functionName": "setCustodian",
+        "hash": "0xe14807b5d0389bf4d338d65a2f0b2a605bd71fc125b694246b36d04b1ae1bf2a"
+      },
+      {
+        "role": "manager",
+        "functionName": "setCustodian",
+        "hash": "0xa803514deacb2eae4c9ca9ddf145847990bb27b3c31e41f95b8e934584e87dff"
+      },
+      {
+        "role": "manager",
+        "functionName": "setCustodian",
+        "hash": "0x238154cb1a4edab0b730d6a480c5981ec9046ca45bca2b59c775a052de5539ed"
+      },
+      {
+        "role": "manager",
+        "functionName": "setAuditor",
+        "hash": "0xbf089cb9007386248fc4e802f7a6e76e4e8d8e4db1ead4e2038723fd20b92bd1"
+      },
+      {
+        "role": "custodianA",
+        "functionName": "submitAsset",
+        "hash": "0x256452f05364e7ef5a3d42d5fe570b4056814ccb48033f9bf0f3041765743e9f"
+      },
+      {
+        "role": "custodianB",
+        "functionName": "submitAsset",
+        "hash": "0x3287be5ceaa93015c2441b5a3af22f4e4bf5f62e8a3f61b0ddf20cd408a62990"
+      },
+      {
+        "role": "custodianC",
+        "functionName": "submitAsset",
+        "hash": "0x5b1cce31aa971f37b2d73d6357135d4b75ba7f2ff6e8b3e6ece53209a1693b30"
+      },
+      {
+        "role": "manager",
+        "functionName": "setLiabilities",
+        "hash": "0x8f293c098f0dcbe18b5e795df794b6d24c32a88678699f139b3e5d71959b00aa"
+      },
+      {
+        "role": "manager",
+        "functionName": "attest",
+        "hash": "0x0e03567e460953bd1bf8f30a1c55dedf551c427b4fb0f8e1d7e08ad63c046fb9"
+      },
+      {
+        "role": "manager",
+        "functionName": "publish",
+        "hash": "0x6ba864af52bcdeca106d31643eca77af4a2f081109dbdfcf7a8353801473d05a"
+      },
+      {
+        "role": "manager",
+        "functionName": "finalizePublish",
+        "hash": "0x16920dabe7f4b590878fb8a1f73dc1b6d162a530b6b2b661790487f04bdd5ad5"
+      }
     ]
   },
   "explorer": "https://testnet.bscscan.com"

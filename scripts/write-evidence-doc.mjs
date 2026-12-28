@@ -10,6 +10,7 @@ const FUND_META = {
   '1': { name: 'Northwind Credit Fund I', policy: 'liquidity ≥ 80% · concentration ≤ 50%', outcome: 'attested · published · **PASS**' },
   '2': { name: 'Meridian Trade Finance SPV', policy: 'liquidity ≥ 60% · concentration ≤ 60%', outcome: 'attested · published · **PASS** (completed live through the web app)' },
   '3': { name: 'Harbour Bridge Trade Finance SPV', policy: 'liquidity ≥ 60% · concentration ≤ 60%', outcome: 'setup only — left open for the interactive Demo Mode walkthrough' },
+  '4': { name: 'Harbour Bridge Trade Finance SPV II', policy: 'liquidity ≥ 60% · concentration ≤ 60%', outcome: 'attested · published · **PASS** (full flow executed live for the demo video)' },
 };
 
 let md = `# On-chain evidence (BNB Smart Chain testnet · chainId 97)
@@ -35,13 +36,13 @@ ${dep.gate ? `| **Lender gate example** (\`AttestationGate\`) | ${addrLink(dep.g
 
 ## Testnet-only Demo Mode accounts (burner wallets, no real value)
 
-| Role | Address | Fund 1 | Fund 2 | Fund 3 |
-|---|---|---|---|---|
-| Fund Manager | ${addrLink(dep.demoAccounts.manager)} | manager | manager | manager |
-| Custodian A | ${addrLink(dep.demoAccounts.custodianA)} | custodian | custodian | custodian |
-| Custodian B | ${addrLink(dep.demoAccounts.custodianB)} | custodian | custodian | custodian |
-| Custodian C | ${addrLink(dep.demoAccounts.custodianC)} | custodian | custodian | custodian |
-| Auditor | ${addrLink(dep.demoAccounts.auditor)} | auditor | auditor | auditor |
+| Role | Address | Fund 1 | Fund 2 | Fund 3 | Fund 4 |
+|---|---|---|---|---|---|
+| Fund Manager | ${addrLink(dep.demoAccounts.manager)} | manager | manager | manager | manager |
+| Custodian A | ${addrLink(dep.demoAccounts.custodianA)} | custodian | custodian | custodian | custodian |
+| Custodian B | ${addrLink(dep.demoAccounts.custodianB)} | custodian | custodian | custodian | custodian |
+| Custodian C | ${addrLink(dep.demoAccounts.custodianC)} | custodian | custodian | custodian | custodian |
+| Auditor | ${addrLink(dep.demoAccounts.auditor)} | auditor | auditor | auditor | auditor |
 
 These keys hold BscScan-testnet faucet tBNB only. They are embedded in the frontend on purpose so judges can use Demo Mode without a wallet. Never send real assets to them.
 
@@ -52,12 +53,13 @@ These keys hold BscScan-testnet faucet tBNB only. They are embedded in the front
 | 1 | Northwind Credit Fund I | liquidity ≥ 80% of liabilities · custodian ≤ 50% of assets | attested · published · **PASS** | \`true\` |
 | 2 | Meridian Trade Finance SPV | liquidity ≥ 60% · custodian ≤ 60% | attested · published · **PASS** | \`true\` |
 | 3 | Harbour Bridge Trade Finance SPV | liquidity ≥ 60% · custodian ≤ 60% | setup only — interactive demo | \`false\` (not attested yet) |
+| 4 | Harbour Bridge Trade Finance SPV II | liquidity ≥ 60% · custodian ≤ 60% | attested · published · **PASS** | \`true\` |
 
-**What was encrypted on-chain:** every asset line, every bucket total, total assets, liquid assets, total liabilities and the four policy bits exist only as \`bytes32\` FHEVM ciphertext handles. The only financial bit readable by the public for funds 1–2 is the single published verdict.
+**What was encrypted on-chain:** every asset line, every bucket total, total assets, liquid assets, total liabilities and the four policy bits exist only as \`bytes32\` FHEVM ciphertext handles. The only financial bit readable by the public for funds 1, 2 and 4 is the single published verdict.
 
 `;
 
-for (const fid of ['1', '2', '3']) {
+for (const fid of ['1', '2', '3', '4']) {
   const rows = dep.evidenceByFund?.[fid] ?? [];
   const meta = FUND_META[fid];
   md += `## Fund #${fid} — ${meta.name}\n\n*${meta.policy} · ${meta.outcome}*\n\n`;
@@ -107,6 +109,7 @@ ${dep.gate ? `Deployed at ${addrLink(dep.gate.address)} — see ${txLink(dep.gat
 | #1 Northwind Credit Fund I | \`true\` | \`(true, "ok")\` |
 | #2 Meridian Trade Finance SPV | \`true\` | \`(true, "ok")\` |
 | #3 Harbour Bridge Trade Finance SPV | \`false\` | \`(false, "no published attestation")\` |
+| #4 Harbour Bridge Trade Finance SPV II | \`true\` | \`(true, "ok")\` |
 `;
 
 mkdirSync('docs', { recursive: true });

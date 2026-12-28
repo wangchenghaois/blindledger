@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BlindLedger — 3-minute demo · BNB Privacy Hackathon (Zama track)</title>
+    <meta
+      name="description"
+      content="BlindLedger demo video: prove you're solvent, keep your books private. Confidential solvency & risk-policy attestations for private funds on BNB Chain with Zama FHEVM."
+    />
+    <meta property="og:title" content="BlindLedger — 2:43 demo · BNB Privacy Hackathon (Zama track)" />
+    <meta property="og:description" content="Prove you're solvent. Keep your books private. Confidential solvency & risk-policy attestations for private funds on BNB Chain with Zama FHEVM." />
+    <meta property="og:type" content="video.other" />
+    <meta property="og:url" content="https://wangchenghaois.github.io/blindledger/video/" />
+    <meta property="og:image" content="https://wangchenghaois.github.io/blindledger/video/poster.jpg" />
+    <meta property="og:video" content="https://wangchenghaois.github.io/blindledger/video/blindledger-demo.mp4" />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="og:video:width" content="1920" />
+    <meta property="og:video:height" content="1080" />
+    <meta name="twitter:card" content="player" />
+    <meta name="twitter:title" content="BlindLedger — prove you're solvent, keep your books private" />
+    <meta name="twitter:image" content="https://wangchenghaois.github.io/blindledger/video/poster.jpg" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1d18;
+        --bg-2: #10261f;
+        --ink: #f7f3ea;
+        --muted: rgba(247, 243, 234, 0.66);
+        --gold: #c9a86a;
+        --line: rgba(201, 168, 106, 0.28);
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(1100px 620px at 82% -10%, rgba(201, 168, 106, 0.18), transparent 62%),
+          radial-gradient(1000px 620px at -6% 22%, rgba(30, 107, 71, 0.38), transparent 60%),
+          var(--bg);
+        color: var(--ink);
+        font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 56px; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+      .brand strong { font-family: Fraunces, Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 600; letter-spacing: -0.3px; }
+      .brand small { display: block; font-size: 11px; letter-spacing: 2.4px; color: var(--gold); font-weight: 700; }
+      nav { display: flex; gap: 18px; flex-wrap: wrap; }
+      nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+      nav a:hover { color: var(--ink); }
+      h1 { font-family: Fraunces, Georgia, "Times New Roman", serif; font-weight: 600; font-size: clamp(30px, 4.6vw, 52px); letter-spacing: -1px; line-height: 1.06; margin: 0 0 12px; }
+      h1 em { font-style: italic; color: #e3c98f; }
+      .lede { color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 760px; margin: 0 0 26px; }
+      .player {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 10px;
+        background: rgba(8, 22, 18, 0.72);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+      }
+      video { display: block; width: 100%; height: auto; border-radius: 12px; background: #07120f; aspect-ratio: 16 / 9; }
+      .meta { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 16px 4px 0; color: var(--muted); font-size: 14px; }
+      .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: #ecd9b3; font-size: 12.5px; font-weight: 700; letter-spacing: 0.4px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 26px; }
+      .card {
+        display: block; text-decoration: none; color: var(--ink);
+        padding: 18px 20px; border-radius: 16px;
+        background: rgba(247, 243, 234, 0.05); border: 1px solid var(--line);
+        transition: transform 0.18s ease, background 0.18s ease;
+      }
+      .card:hover { transform: translateY(-2px); background: rgba(247, 243, 234, 0.085); }
+      .card span { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+      .card strong { display: block; font-size: 17px; font-weight: 650; line-height: 1.35; }
+      .card small { display: block; color: var(--muted); font-size: 13px; margin-top: 5px; line-height: 1.45; }
+      footer { margin-top: 30px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+      code { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; font-size: 0.92em; color: #ecd9b3; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="../">
+          <svg width="42" height="42" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="11" fill="#0B1D18" stroke="#C9A86A" stroke-width="1.4" />
+            <path d="M20 8.5 11 12v7.2c0 5.3 3.7 9.9 9 11.3 5.3-1.4 9-6 9-11.3V12l-9-3.5Z" stroke="#C9A86A" stroke-width="1.5" stroke-linejoin="round" />
+            <rect x="16.2" y="18.6" width="7.6" height="6" rx="1.4" stroke="#F7F3EA" stroke-width="1.4" />
+            <path d="M17.9 18.6v-1.7a2.1 2.1 0 0 1 4.2 0v1.7" stroke="#F7F3EA" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <span>
+            <strong>BlindLedger</strong>
+            <small>PRIVATE BOOKS, PUBLIC PROOF</small>
+          </span>
+        </a>
+        <nav>
+          <a href="../">Live app</a>
+          <a href="../#/verify/1">Verify a fund</a>
+          <a href="https://github.com/wangchenghaois/blindledger">GitHub</a>
+        </nav>
+      </header>
+
+      <h1>Prove you're solvent. <em>Keep your books private.</em></h1>
+      <p class="lede">
+        A 2 minute 43 second walkthrough of BlindLedger on BNB Smart Chain testnet — real transactions, real
+        Zama FHEVM ciphertexts, real KMS refusals. Rules are public. Numbers stay encrypted. One verdict bit
+        goes public.
+      </p>
+
+      <div class="player">
+        <video controls preload="metadata" playsinline poster="./poster.jpg">
+          <source src="./blindledger-demo.mp4" type="video/mp4" />
+          Your browser cannot play this MP4. <a href="./blindledger-demo.mp4">Download the video</a>.
+        </video>
+        <div class="meta">
+          <span class="pill">1080p · 2:43 · English narration</span>
+          <span>BNB Privacy Hackathon · Zama track — Confidential Onchain Finance</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <a class="card" href="../">
+          <span>Live demo</span>
+          <strong>wangchenghaois.github.io/blindledger</strong>
+          <small>No wallet needed — Demo Mode runs on five testnet-only burner roles.</small>
+        </a>
+        <a class="card" href="../#/verify/1">
+          <span>Public verifier</span>
+          <strong>isCompliant(1) → true</strong>
+          <small>Wallet-free verify page with a live AttestationGate lender check.</small>
+        </a>
+        <a class="card" href="https://github.com/wangchenghaois/blindledger">
+          <span>Source code</span>
+          <strong>github.com/wangchenghaois/blindledger</strong>
+          <small>Contracts, 22 Hardhat tests, React app, evidence and docs.</small>
+        </a>
+        <a class="card" href="https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129#code">
+          <span>Contract · BSC testnet</span>
+          <strong>0x71d3…a129 · gate 0x4757…73ef</strong>
+          <small>Both verified Exact Match on BscScan and Sourcify.</small>
+        </a>
+      </div>
+
+      <footer>
+        Every action shown in the video is a real BNB Smart Chain testnet transaction; all hashes are listed in
+        <a href="https://github.com/wangchenghaois/blindledger/blob/main/docs/EVIDENCE.md" style="color: #ecd9b3">docs/EVIDENCE.md</a>.
+        Unaudited testnet prototype — demo burner keys hold faucet tBNB only. Never send real assets.
+      </footer>
+    </main>
+  </body>
+</html>

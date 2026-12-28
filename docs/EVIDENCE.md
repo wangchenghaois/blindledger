@@ -1,6 +1,6 @@
 # On-chain evidence (BNB Smart Chain testnet · chainId 97)
 
-> Generated from `deployments/bsc-testnet.json` on 2026-12-28T03:32:26.991Z.
+> Generated from `deployments/bsc-testnet.json` on 2026-12-28T06:14:50.885Z.
 > Everything below is public chain data: addresses, transaction hashes and links to BscScan testnet.
 
 ## Deployment
@@ -21,13 +21,13 @@
 
 ## Testnet-only Demo Mode accounts (burner wallets, no real value)
 
-| Role | Address | Fund 1 | Fund 2 | Fund 3 |
-|---|---|---|---|---|
-| Fund Manager | [`0xa94bB36a978A0b027Cd069101E404A7358c6f73C`](https://testnet.bscscan.com/address/0xa94bB36a978A0b027Cd069101E404A7358c6f73C) | manager | manager | manager |
-| Custodian A | [`0xDa7c48EE3DC657634C6bd7F8f68170BFBaBc532A`](https://testnet.bscscan.com/address/0xDa7c48EE3DC657634C6bd7F8f68170BFBaBc532A) | custodian | custodian | custodian |
-| Custodian B | [`0x5f9A577b26B8698EA0F9054B71405eDE7b1372cD`](https://testnet.bscscan.com/address/0x5f9A577b26B8698EA0F9054B71405eDE7b1372cD) | custodian | custodian | custodian |
-| Custodian C | [`0x7d7E952c66B0130797282f69Ad8a3aAAf27f8D12`](https://testnet.bscscan.com/address/0x7d7E952c66B0130797282f69Ad8a3aAAf27f8D12) | custodian | custodian | custodian |
-| Auditor | [`0x1a36658b792237f7fBcab61dd4DB122cEc0395Da`](https://testnet.bscscan.com/address/0x1a36658b792237f7fBcab61dd4DB122cEc0395Da) | auditor | auditor | auditor |
+| Role | Address | Fund 1 | Fund 2 | Fund 3 | Fund 4 |
+|---|---|---|---|---|---|
+| Fund Manager | [`0xa94bB36a978A0b027Cd069101E404A7358c6f73C`](https://testnet.bscscan.com/address/0xa94bB36a978A0b027Cd069101E404A7358c6f73C) | manager | manager | manager | manager |
+| Custodian A | [`0xDa7c48EE3DC657634C6bd7F8f68170BFBaBc532A`](https://testnet.bscscan.com/address/0xDa7c48EE3DC657634C6bd7F8f68170BFBaBc532A) | custodian | custodian | custodian | custodian |
+| Custodian B | [`0x5f9A577b26B8698EA0F9054B71405eDE7b1372cD`](https://testnet.bscscan.com/address/0x5f9A577b26B8698EA0F9054B71405eDE7b1372cD) | custodian | custodian | custodian | custodian |
+| Custodian C | [`0x7d7E952c66B0130797282f69Ad8a3aAAf27f8D12`](https://testnet.bscscan.com/address/0x7d7E952c66B0130797282f69Ad8a3aAAf27f8D12) | custodian | custodian | custodian | custodian |
+| Auditor | [`0x1a36658b792237f7fBcab61dd4DB122cEc0395Da`](https://testnet.bscscan.com/address/0x1a36658b792237f7fBcab61dd4DB122cEc0395Da) | auditor | auditor | auditor | auditor |
 
 These keys hold BscScan-testnet faucet tBNB only. They are embedded in the frontend on purpose so judges can use Demo Mode without a wallet. Never send real assets to them.
 
@@ -38,8 +38,9 @@ These keys hold BscScan-testnet faucet tBNB only. They are embedded in the front
 | 1 | Northwind Credit Fund I | liquidity ≥ 80% of liabilities · custodian ≤ 50% of assets | attested · published · **PASS** | `true` |
 | 2 | Meridian Trade Finance SPV | liquidity ≥ 60% · custodian ≤ 60% | attested · published · **PASS** | `true` |
 | 3 | Harbour Bridge Trade Finance SPV | liquidity ≥ 60% · custodian ≤ 60% | setup only — interactive demo | `false` (not attested yet) |
+| 4 | Harbour Bridge Trade Finance SPV II | liquidity ≥ 60% · custodian ≤ 60% | attested · published · **PASS** | `true` |
 
-**What was encrypted on-chain:** every asset line, every bucket total, total assets, liquid assets, total liabilities and the four policy bits exist only as `bytes32` FHEVM ciphertext handles. The only financial bit readable by the public for funds 1–2 is the single published verdict.
+**What was encrypted on-chain:** every asset line, every bucket total, total assets, liquid assets, total liabilities and the four policy bits exist only as `bytes32` FHEVM ciphertext handles. The only financial bit readable by the public for funds 1, 2 and 4 is the single published verdict.
 
 ## Fund #1 — Northwind Credit Fund I
 
@@ -93,6 +94,25 @@ These keys hold BscScan-testnet faucet tBNB only. They are embedded in the front
 | 4 | manager | `setCustodian` | [`0x82af9abe…0aba09`](https://testnet.bscscan.com/tx/0x82af9abeaf9ab518e6e9dd8669cc1e2c6039e4746d0fdf0fdd43604cf50aba09) |
 | 5 | manager | `setAuditor` | [`0x200a2024…530a28`](https://testnet.bscscan.com/tx/0x200a2024a7586e8843fdf86ec662a349478ce037a7a545083ddbdb0b32530a28) |
 
+## Fund #4 — Harbour Bridge Trade Finance SPV II
+
+*liquidity ≥ 60% · concentration ≤ 60% · attested · published · **PASS** (full flow executed live for the demo video)*
+
+| # | Role | Action | Transaction |
+|---|---|---|---|
+| 1 | manager | `createFund` | [`0x6697d0ad…f1275a`](https://testnet.bscscan.com/tx/0x6697d0adb80c72432349832d572ebd2a30bb6164634b93cec53113d3cef1275a) |
+| 2 | manager | `setCustodian` | [`0xe14807b5…e1bf2a`](https://testnet.bscscan.com/tx/0xe14807b5d0389bf4d338d65a2f0b2a605bd71fc125b694246b36d04b1ae1bf2a) |
+| 3 | manager | `setCustodian` | [`0xa803514d…e87dff`](https://testnet.bscscan.com/tx/0xa803514deacb2eae4c9ca9ddf145847990bb27b3c31e41f95b8e934584e87dff) |
+| 4 | manager | `setCustodian` | [`0x238154cb…5539ed`](https://testnet.bscscan.com/tx/0x238154cb1a4edab0b730d6a480c5981ec9046ca45bca2b59c775a052de5539ed) |
+| 5 | manager | `setAuditor` | [`0xbf089cb9…b92bd1`](https://testnet.bscscan.com/tx/0xbf089cb9007386248fc4e802f7a6e76e4e8d8e4db1ead4e2038723fd20b92bd1) |
+| 6 | custodianA | `submitAsset` | [`0x256452f0…743e9f`](https://testnet.bscscan.com/tx/0x256452f05364e7ef5a3d42d5fe570b4056814ccb48033f9bf0f3041765743e9f) |
+| 7 | custodianB | `submitAsset` | [`0x3287be5c…a62990`](https://testnet.bscscan.com/tx/0x3287be5ceaa93015c2441b5a3af22f4e4bf5f62e8a3f61b0ddf20cd408a62990) |
+| 8 | custodianC | `submitAsset` | [`0x5b1cce31…693b30`](https://testnet.bscscan.com/tx/0x5b1cce31aa971f37b2d73d6357135d4b75ba7f2ff6e8b3e6ece53209a1693b30) |
+| 9 | manager | `setLiabilities` | [`0x8f293c09…9b00aa`](https://testnet.bscscan.com/tx/0x8f293c098f0dcbe18b5e795df794b6d24c32a88678699f139b3e5d71959b00aa) |
+| 10 | manager | `attest` | [`0x0e03567e…046fb9`](https://testnet.bscscan.com/tx/0x0e03567e460953bd1bf8f30a1c55dedf551c427b4fb0f8e1d7e08ad63c046fb9) |
+| 11 | manager | `publish` | [`0x6ba864af…73d05a`](https://testnet.bscscan.com/tx/0x6ba864af52bcdeca106d31643eca77af4a2f081109dbdfcf7a8353801473d05a) |
+| 12 | manager | `finalizePublish` | [`0x16920dab…dd5ad5`](https://testnet.bscscan.com/tx/0x16920dabe7f4b590878fb8a1f73dc1b6d162a530b6b2b661790487f04bdd5ad5) |
+
 ## Re-check without trusting this document
 
 ```bash
@@ -132,3 +152,4 @@ Deployed at [`0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef`](https://testnet.bscsc
 | #1 Northwind Credit Fund I | `true` | `(true, "ok")` |
 | #2 Meridian Trade Finance SPV | `true` | `(true, "ok")` |
 | #3 Harbour Bridge Trade Finance SPV | `false` | `(false, "no published attestation")` |
+| #4 Harbour Bridge Trade Finance SPV II | `true` | `(true, "ok")` |

@@ -1,7 +1,7 @@
 # HackQuest submission copy — BlindLedger (Zama track)
 
-Use this as the source text for the HackQuest submission form. Replace the two bracketed placeholders once
-the video and X thread are published.
+Use this as the source text for the HackQuest submission form. The video is published; the only remaining
+placeholder is the X thread URL once the thread is posted from the project X account.
 
 ## Fields
 
@@ -12,8 +12,8 @@ the video and X thread are published.
 | **Track** | Zama — Confidential Onchain Finance |
 | **Codebase** | https://github.com/wangchenghaois/blindledger |
 | **App website** | https://wangchenghaois.github.io/blindledger/ |
-| **X post / thread** | `[X THREAD URL after posting — draft in docs/X_THREAD.md]` |
-| **Video pitch** | `[VIDEO URL after uploading — script in docs/VIDEO_SCRIPT.md, ≤ 3 minutes]` |
+| **X post / thread** | `[X THREAD URL after posting — ready-to-post thread in docs/X_THREAD.md]` |
+| **Demo video (2:43, 1080p, English)** | https://wangchenghaois.github.io/blindledger/video/ · direct MP4: https://wangchenghaois.github.io/blindledger/video/blindledger-demo.mp4 |
 | **Contract (BSC testnet, chainId 97)** | `0x71d391d58e4bf077f76c2e449bae1bb75324a129` — https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129 |
 | **Team** | wangchenghaois (builder) · AI coding agent as co-builder |
 
@@ -53,7 +53,10 @@ cleartext + KMS signature from Zama's relayer and `finalizePublish()` verifies i
 **What is live.** Contract verified on BscScan testnet. Fund #1 "Northwind Credit Fund I" is attested
 and published PASS with 3 custodians (14 transactions, all linked in `docs/EVIDENCE.md`). Fund #2
 "Meridian Trade Finance SPV" completed the full flow live through the web app (PASS). Fund #3 "Harbour
-Bridge Trade Finance SPV" is left in Setup for the interactive walkthrough. The static Vite + React app
+Bridge Trade Finance SPV" is left in Setup for the interactive walkthrough. Fund #4 "Harbour Bridge
+Trade Finance SPV II" was completed live on camera for the 2:43 demo video (12 transactions: three
+encrypted custodian submissions, encrypted liabilities, attest under FHE, publish, KMS proof finalized
+on-chain → PASS). The static Vite + React app
 provides Demo Mode (five testnet-only burner wallets, no wallet extension needed), role-specific panels,
 live user decryption through Zama's SDK, ACL refusal demos, wallet-free public verification, and an
 on-chain evidence list. 22 Hardhat 3 tests cover policy logic, threshold edges, ACL refusals,
@@ -88,12 +91,14 @@ without numbers. Unaudited testnet prototype; no real funds involved.
 
 ## Links for judges
 
+- Demo video (2:43): https://wangchenghaois.github.io/blindledger/video/ (MP4: https://wangchenghaois.github.io/blindledger/video/blindledger-demo.mp4)
 - Live app: https://wangchenghaois.github.io/blindledger/
-- Verify page: https://wangchenghaois.github.io/blindledger/#/verify/1
+- Verify page: https://wangchenghaois.github.io/blindledger/#/verify/1 (try Fund #1 and Fund #4)
 - Repository: https://github.com/wangchenghaois/blindledger
 - Contract: https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129
 - Evidence (every tx): https://github.com/wangchenghaois/blindledger/blob/main/docs/EVIDENCE.md
 - Privacy model: https://github.com/wangchenghaois/blindledger/blob/main/docs/PRIVACY_MODEL.md
 - Architecture: https://github.com/wangchenghaois/blindledger/blob/main/docs/ARCHITECTURE.md
 - Demo walkthrough: https://github.com/wangchenghaois/blindledger/blob/main/docs/DEMO_SCRIPT.md
+- Video script & shot list: https://github.com/wangchenghaois/blindledger/blob/main/docs/VIDEO_SCRIPT.md
 - Limits & threat model: https://github.com/wangchenghaois/blindledger/blob/main/docs/LIMITATIONS.md

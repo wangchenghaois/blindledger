@@ -30,7 +30,7 @@ let md = `# On-chain evidence (BNB Smart Chain testnet · chainId 97)
 | Deployed at | ${dep.deployedAt} |
 | Source verification | **Verified — Exact Match on BscScan testnet** (compiler 0.8.27, optimizer 200 runs, cancun) · also verified on Sourcify (chain 97, exact match) |
 | Verification links | [BscScan #code](https://testnet.bscscan.com/address/${dep.address}#code) · [Sourcify repo](https://repo.sourcify.dev/contracts/full_match/97/${dep.address}/) |
-${dep.gate ? `| **Lender gate example** (\`AttestationGate\`) | ${addrLink(dep.gate.address)} — deployed by tx ${txLink(dep.gate.deployTxHash)} (block ${dep.gate.deployBlock}, gas ${dep.gate.deployGasUsed}, \`maxAttestationAge = ${dep.gate.maxAttestationAge}\`) |` : ''}
+${dep.gate ? `| **Lender gate example** (\`AttestationGate\`) | ${addrLink(dep.gate.address)} — deployed by tx ${txLink(dep.gate.deployTxHash)} (block ${dep.gate.deployBlock}, gas ${dep.gate.deployGasUsed}, \`maxAttestationAge = ${dep.gate.maxAttestationAge}\`). Source verified on BscScan testnet (Exact Match) and Sourcify (exact match). |` : ''}
 | Zama FHEVM preset | \`bscTestnet\` from \`@zama-fhe/sdk/chains\` (ACL \`0x9Adac873Ae2f737AF011f0778305Cff0B220ac36\`, KMS verifier \`0x1F7CAD0c05fDED5F988683AdfDB4F242b310cdcB\`) |
 
 ## Testnet-only Demo Mode accounts (burner wallets, no real value)

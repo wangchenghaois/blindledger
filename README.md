@@ -134,8 +134,10 @@ Full details, including what leaks and what we do **not** claim: [docs/PRIVACY_M
 - **BlindLedgerAttestation:** `0x71d391d58e4bf077f76c2e449bae1bb75324a129` — source verified on
   [BscScan testnet](https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129#code)
   (Exact Match) and [Sourcify](https://repo.sourcify.dev/contracts/full_match/97/0x71d391d58e4bf077f76c2e449bae1bb75324a129/).
-- **AttestationGate (lender example):** `0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef` — `checkBorrow(1) → (true, "ok")`,
-  `checkBorrow(2) → (true, "ok")`, `checkBorrow(3) → (false, "no published attestation")`.
+- **AttestationGate (lender example):** `0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef` — source
+  [verified on BscScan testnet](https://testnet.bscscan.com/address/0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef#code)
+  (Exact Match). `checkBorrow(1) → (true, "ok")`, `checkBorrow(2) → (true, "ok")`,
+  `checkBorrow(3) → (false, "no published attestation")`.
 - **Fund #1 — Northwind Credit Fund I:** fully seeded (3 custodians, 14 txs), attested, verdict published:
   **PASS**. Policy: liquidity ≥ 80%, concentration ≤ 50%.
 - **Fund #2 — Meridian Trade Finance SPV:** completed live through the web app (encrypted submissions,

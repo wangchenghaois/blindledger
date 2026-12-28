@@ -48,23 +48,39 @@ export async function decryptUserValues(
 ): Promise<Record<string, bigint | boolean | string | undefined>> {
   if (!handles.length) return {};
   const pairs = handles.map((h) => ({ encryptedValue: h, contractAddress: CONTRACT_ADDRESS }));
-  try {
-    const result = await sdk.decryption.decryptValues(pairs);
-    return result as Record<string, bigint | boolean | string | undefined>;
-  } catch (err) {
-    const text = `${err instanceof Error ? err.message : String(err)} ${String((err as { cause?: unknown })?.cause ?? '')}`;
-    if (!/must not be in the future|requestValidity|startTimestamp is set in the future/i.test(text)) throw err;
-    // The SDK stamps the user-decrypt permit with the local clock (Math.floor(Date.now()/1000)).
-    // If this device's clock runs even ~1 s ahead of Zama's relayer, the relayer rejects it as
-    // "Timestamp must not be in the future". Retry once with a clock safely in the past.
-    const realNow = Date.now;
-    Date.now = () => realNow() - 30_000;
+
+  // Zama's relayer rejects user-decrypt permits whose startTimestamp is even one second ahead of
+  // its own clock ("Timestamp must not be in the future"). The SDK stamps permits with the device
+  // clock via Date.now(), so a PC whose clock is a couple of seconds fast can never decrypt.
+  // Treat the clock as 15 s fast for the duration of the call: the permit lands safely in the past
+  // (negligible against its validity window) and the SDK's own expiry checks stay consistent.
+  const realNow = Date.now;
+  const run = async () => {
+    Date.now = () => realNow() - 15_000;
     try {
-      const result = await sdk.decryption.decryptValues(pairs);
-      return result as Record<string, bigint | boolean | string | undefined>;
+      return await sdk.decryption.decryptValues(pairs);
     } finally {
       Date.now = realNow;
     }
+  };
+  const isClockSkewError = (err: unknown) => {
+    const text = `${err instanceof Error ? err.message : String(err)} ${String((err as { cause?: unknown })?.cause ?? '')}`;
+    return /must not be in the future|requestValidity|startTimestamp is set in the future/i.test(text);
+  };
+  try {
+    const result = await run();
+    return result as Record<string, bigint | boolean | string | undefined>;
+  } catch (err) {
+    if (!isClockSkewError(err)) throw err;
+    // A permit cached earlier on the unshifted clock is now "in the future" for the shifted
+    // clock: wipe cached permits/decrypted values and retry once with the shifted clock.
+    try {
+      await sdk.permits.clear();
+    } catch {
+      // ignore: the retry below will surface any real problem
+    }
+    const result = await run();
+    return result as Record<string, bigint | boolean | string | undefined>;
   }
 }
 

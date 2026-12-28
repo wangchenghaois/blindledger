@@ -50,7 +50,8 @@
 
 **Narration:**
 > "Anyone — no wallet, no permit — can verify the public record. One call: `isCompliant(1)` returns true.
-> That's the only financial fact the public learns."
+> The page also calls a live example lender gate — AttestationGate — which reads that verdict and says:
+> loan allowed. That's the only financial fact the public learns."
 
 ### 1:24 – 2:28 · Demo part 2 — running the whole flow live (Fund #3)
 **Screen / clicks (use jump cuts between roles):**
@@ -76,10 +77,11 @@
 **Screen:** scroll the *Your actions* panel lightly, then the **Public verdict** / **Policy checks** cards; or switch to **How it works** tab briefly.
 
 **Narration:**
-> "Under the hood: one Solidity contract on BNB Smart Chain testnet, Hardhat 3 tests on the FHEVM
-> cleartext stack — fifteen passing, covering policy logic, access-control refusals and forged-proof
-> rejection — and a static React app using Zama's SDK. Every action in this video is a real testnet
-> transaction; all of them are linked in the repository's evidence file."
+> "Under the hood: two small Solidity contracts on BNB Smart Chain testnet — the attestation registry and
+> an example lender gate that consumes it — twenty-two Hardhat tests on the FHEVM cleartext stack
+> covering policy logic, access-control refusals and forged-proof rejection, and a static React app using
+> Zama's SDK. Every action in this video is a real testnet transaction; all of them are linked in the
+> repository's evidence file."
 
 ### 2:42 – 2:55 · Close
 **Screen:** back to hero; show links on screen: live app, repo (`github.com/wangchenghaois/blindledger`), contract `0x71d3…a129`.

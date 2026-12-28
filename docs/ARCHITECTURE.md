@@ -122,6 +122,23 @@ Frontend retries the relayer for a few seconds after `publish` lands (relayer ne
 request event). `finalizePublish` is permissionless so the manager's browser, the auditor or any keeper
 can finish the step.
 
+### 2.7 Example consumer — `AttestationGate`
+
+`contracts/AttestationGate.sol` (~70 lines) is a minimal lender-side gate deployed on BSC testnet at
+`0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef` (`new AttestationGate(registry, maxAttestationAge)`,
+`maxAttestationAge = 0` disables the staleness check).
+
+| Function | Behaviour |
+|---|---|
+| `checkBorrow(fundId) → (bool allowed, string reason)` | reads `registry.getAttestation(fundId)`: denies `"no published attestation"` if unpublished, `"attestation failed policy checks"` if the verdict is FAIL, `"attestation too old"` if `block.timestamp > publishedAt + maxAttestationAge` (when non-zero); otherwise `(true, "ok")` |
+| `isEligible(fundId) → bool` | boolean convenience wrapper |
+| `borrow(fundId, amount)` | example gated entry point: reverts with the reason above; emits `BorrowApproved(fundId, borrower, amount, publishedAt)` when allowed |
+
+The gate holds no funds and is not a full lending pool — it exists to make the composability claim
+concrete and testable. Live results on BSC testnet: `checkBorrow(1) → (true, "ok")`,
+`checkBorrow(2) → (true, "ok")`, `checkBorrow(3) → (false, "no published attestation")`. The Verify page
+(`web/src/lib/gate.ts`) calls `checkBorrow` for the looked-up fund and shows the result.
+
 ## 3. Frontend
 
 - **Stack:** Vite + React 19 + TypeScript, viem, `@zama-fhe/sdk` 3.10 with the built-in `bscTestnet`
@@ -144,7 +161,8 @@ can finish the step.
     guidance);
   - `StatePanel` — public verdict, policy checks, encrypted totals (decrypt button), custodian-line ACL
     probes, public record + per-fund evidence transactions;
-  - `VerifyView` — wallet-free public lookup reading `getFund`, `getAttestation`, `isCompliant`;
+  - `VerifyView` — wallet-free public lookup reading `getFund`, `getAttestation`, `isCompliant`, plus a live
+    `AttestationGate.checkBorrow(fundId)` preview (allowed / denied + reason);
   - `HowItWorks` — formulas, access matrix, lender snippet, honest limits.
 - **Styling:** hand-written CSS (`web/src/index.css`), Fraunces + Inter bundled via `@fontsource`.
 - **Hosting:** static build with relative base (`vite.config.ts` `base: './'`) deployed to GitHub Pages
@@ -156,14 +174,17 @@ can finish the step.
 |---|---|
 | `scripts/generate-wallets.mjs` | creates deployer + 5 demo wallets; writes `.env` and `deployments/local-accounts.json` (both git-ignored) |
 | `scripts/deploy.mjs` | deploys the contract with viem; writes `deployments/bsc-testnet.json` |
+| `scripts/verify-sourcify.mjs` | verifies the deployed source on Sourcify v2 (exact match) — Sourcify also submits it to BscScan/Etherscan, giving BscScan "Source Code Verified" without an API key |
+| `scripts/deploy-gate.mjs` | deploys `AttestationGate(registry, 0)` for the lender example |
 | `scripts/seed-demo.mjs` | tops up demo burner wallets, seeds Fund #1 (full flow incl. public decrypt + finalize) and Fund #2 (setup) |
 | `scripts/collect-evidence.mjs` | reads contract logs from a wide-range RPC (PublicNode), groups transactions per fund, resolves senders → `evidenceByFund` |
 | `scripts/export-frontend.mjs` | regenerates `web/src/contracts/abi.ts`, `web/src/contracts/deployment.ts`, `web/src/demo/accounts.ts` |
 | `scripts/verify-state.mjs` | key-free read of Fund #1/#2/#3 state and demo balances |
 | `scripts/write-evidence-doc.mjs` | writes `docs/EVIDENCE.md` |
 
-CI (`.github/workflows/ci.yml`): contracts job (`npm ci`, `npm run compile`, `npm test`) and web job
-(`npm ci`, `npm run build`) on GitHub-hosted runners.
+CI (`.github/workflows/ci.yml`): contracts job (`npm ci`, `npm run compile`, `npm test` — 22 tests) and
+web job (`npm ci`, `npm run build`) on GitHub-hosted runners. `.github/workflows/deploy-pages.yml`
+publishes `web/dist` to GitHub Pages on every push to `main` that touches `web/`.
 
 ## 5. Version notes
 

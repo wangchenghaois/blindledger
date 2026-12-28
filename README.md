@@ -10,13 +10,22 @@ exactly **one KMS-verified bit** — pass or fail.
 
 > **BNB Chain Privacy Hackathon · Zama track — Confidential Onchain Finance**
 
+[![CI](https://github.com/wangchenghaois/blindledger/actions/workflows/ci.yml/badge.svg)](https://github.com/wangchenghaois/blindledger/actions/workflows/ci.yml)
+[![Deploy web to GitHub Pages](https://github.com/wangchenghaois/blindledger/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/wangchenghaois/blindledger/actions/workflows/deploy-pages.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-c9a86a.svg)](LICENSE)
+[![Network: BNB Smart Chain testnet](https://img.shields.io/badge/network-BSC%20testnet%20%C2%B7%2097-0b1d18.svg)](https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129#code)
+
 | | |
 |---|---|
 | **Live app (demo + public verifier)** | **https://wangchenghaois.github.io/blindledger/** |
+| **Wallet-free verification page** | **https://wangchenghaois.github.io/blindledger/#/verify/1** |
 | **Source code** | https://github.com/wangchenghaois/blindledger |
-| **Contract (BNB Smart Chain testnet, chainId 97)** | [`0x71d391d58e4bf077f76c2e449bae1bb75324a129`](https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129) |
-| **Live demo evidence** | [docs/EVIDENCE.md](docs/EVIDENCE.md) (every transaction on BscScan testnet) |
+| **Contract (BSC testnet, chainId 97)** | [`0x71d391d58e4bf077f76c2e449bae1bb75324a129`](https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129) — **BscScan Source Code Verified · Exact Match** |
+| **Lender gate example (`AttestationGate`)** | [`0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef`](https://testnet.bscscan.com/address/0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef) |
+| **On-chain evidence** | [docs/EVIDENCE.md](docs/EVIDENCE.md) — every transaction on BscScan testnet |
 | **Demo Mode** | Open the live app — 5 testnet burner roles, **no wallet needed** |
+
+![BlindLedger architecture — encrypted inputs, attest() under FHE, one verified bit](docs/architecture.svg)
 
 ---
 
@@ -42,10 +51,21 @@ Zama's KMS relayer.
      finalises it on-chain). Expected verdict: **PASS**.
    - As **Auditor**, decrypt the totals and the three checks; try a custodian line and watch the KMS refuse.
 3. **Check the public record.** Open **Verify a fund** (`#/verify/1`) — no wallet, no permit: it reads
-   `getAttestation(fundId)` and `isCompliant(fundId)` straight from the chain.
+   `getAttestation(fundId)`, `isCompliant(fundId)` and calls the live **AttestationGate** (`checkBorrow`)
+   straight from the chain. Fund #1 → loan allowed; Fund #3 → denied (“no published attestation”).
 
 You can also create your own fund room as Fund Manager in Demo Mode, or connect your own wallet
 (MetaMask) on BNB Smart Chain testnet.
+
+### Screenshots
+
+<img src="docs/screenshots/01-hero.png" alt="BlindLedger hero" width="820" />
+
+| Decrypted state: totals, buckets & policy checks | The ACL refuses a custodian line (manager role) |
+|---|---|
+| <img src="docs/screenshots/02-decrypted-state.png" alt="Decrypted totals and PASS checks" width="420" /> | <img src="docs/screenshots/03-acl-refusal.png" alt="Zama KMS refuses a custodian line" width="420" /> |
+| **Public verifier + live lender gate preview** | **Interactive flow (#3) with demo hints** |
+| <img src="docs/screenshots/04-verify-gate.png" alt="Verify page with PASS and gate check" width="420" /> | <img src="docs/screenshots/05-interactive-demo.png" alt="Custodian demo mode on fund #3" width="420" /> |
 
 ---
 
@@ -72,17 +92,27 @@ contract can read the final bit.
    - **Liquidity:** `(cash + liquid) × 10,000 ≥ totalLiabilities × minLiquidityBps`
    - **Concentration:** for every submitting custodian, `custodianTotal × 10,000 ≤ totalAssets × maxConcentrationBps`
    - `overallOk = solvencyOk ∧ liquidityOk ∧ concentrationOk`
+
    using `FHE.add`, `FHE.mul`, `FHE.ge`, `FHE.le`, `FHE.and`. Inputs freeze afterwards.
 3. **`publish()` + `finalizePublish()` reveal exactly one bit.** `publish()` marks only `overallOk` as
    publicly decryptable. A client fetches the verdict and KMS proof from Zama's relayer;
    `finalizePublish()` verifies the signature on-chain with `FHE.checkSignatures` and stores
    `(published, compliant, publishedAt)`. Any protocol can now call `isCompliant(fundId)`.
 
+### Example lender integration — `AttestationGate`
+
+`contracts/AttestationGate.sol` is a tiny consumer contract deployed on BSC testnet
+([`0x4757…73ef`](https://testnet.bscscan.com/address/0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef)) that
+shows the one-call integration pattern (with an optional staleness window):
+
 ```solidity
-interface IBlindLedger {
-    function isCompliant(uint256 fundId) external view returns (bool);
-}
+(bool allowed, string memory reason) = gate.checkBorrow(fundId);
+// allowed only when: attestation published && compliant && fresh enough
+// e.g. fund #1 -> (true, "ok")   ·   fund #3 -> (false, "no published attestation")
 ```
+
+`AttestationGate` is tested end-to-end with the real contract (approve a finalized PASS fund, reject an
+unpublished or FAIL fund, reject a stale verdict) and its live result is rendered on the Verify page.
 
 ### Privacy model in one table
 
@@ -101,8 +131,11 @@ Full details, including what leaks and what we do **not** claim: [docs/PRIVACY_M
 
 ## Deployed contracts & demo funds (BNB Smart Chain testnet, chainId 97)
 
-- **Contract:** `0x71d391d58e4bf077f76c2e449bae1bb75324a129` — source verified on
-  [BscScan testnet](https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129).
+- **BlindLedgerAttestation:** `0x71d391d58e4bf077f76c2e449bae1bb75324a129` — source verified on
+  [BscScan testnet](https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129#code)
+  (Exact Match) and [Sourcify](https://repo.sourcify.dev/contracts/full_match/97/0x71d391d58e4bf077f76c2e449bae1bb75324a129/).
+- **AttestationGate (lender example):** `0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef` — `checkBorrow(1) → (true, "ok")`,
+  `checkBorrow(2) → (true, "ok")`, `checkBorrow(3) → (false, "no published attestation")`.
 - **Fund #1 — Northwind Credit Fund I:** fully seeded (3 custodians, 14 txs), attested, verdict published:
   **PASS**. Policy: liquidity ≥ 80%, concentration ≤ 50%.
 - **Fund #2 — Meridian Trade Finance SPV:** completed live through the web app (encrypted submissions,
@@ -122,28 +155,32 @@ node scripts/verify-state.mjs
 
 ```
 contracts/
-  BlindLedgerAttestation.sol     # the FHEVM contract (attestation registry)
+  BlindLedgerAttestation.sol     # the FHEVM attestation registry
+  AttestationGate.sol            # example lender consumer (checkBorrow / borrow)
 test/
-  BlindLedgerAttestation.ts      # 15 Hardhat tests (policy logic, ACL, KMS publication)
+  BlindLedgerAttestation.ts      # 18 Hardhat tests (policy logic, ACL, KMS publication, input binding)
+  AttestationGate.ts             # 4 integration tests (allow / deny / stale / FAIL)
 scripts/
   generate-wallets.mjs           # fresh testnet deployer + 5 Demo Mode burner wallets
-  deploy.mjs                     # deploy to BSC testnet, write deployments/bsc-testnet.json
+  deploy.mjs                     # deploy BlindLedgerAttestation to BSC testnet
+  deploy-gate.mjs                # deploy the AttestationGate example pointing at the registry
   seed-demo.mjs                  # seed fund #1 (full flow) & fund #2 (setup) with real FHE txs
   collect-evidence.mjs           # rebuild per-fund tx evidence from contract logs
-  export-frontend.mjs            # export ABI + deployment + demo accounts into web/
+  export-frontend.mjs            # export ABIs + deployment + demo accounts into web/
   verify-state.mjs               # read on-chain state (no keys needed)
-  verify-sourcify.mjs            # verify the deployed source on Sourcify (also submits to BscScan; no API key)
+  verify-sourcify.mjs            # verify the source on Sourcify (also submits to BscScan; no API key)
   write-evidence-doc.mjs         # generate docs/EVIDENCE.md
 web/                             # Vite + React + TypeScript app (Demo Mode + public verifier)
   src/lib/zama.ts                # Zama SDK: encrypt, user-decrypt, public-decrypt
   src/lib/wallet.tsx             # Demo Mode burner signers + injected wallet
+  src/lib/gate.ts                # reads AttestationGate.checkBorrow for the Verify page
   src/components/ActionsPanel.tsx  # role-specific write actions
   src/components/StatePanel.tsx    # encrypted state, decrypt & ACL probes, evidence
   src/components/HowItWorks.tsx    # privacy model, formulas, limits
-  src/components/VerifyView.tsx    # wallet-free public verification page
+  src/components/VerifyView.tsx    # wallet-free public verification + gate preview
 docs/
-  ARCHITECTURE.md  PRIVACY_MODEL.md  LIMITATIONS.md  EVIDENCE.md
-  DEMO_SCRIPT.md   VIDEO_SCRIPT.md   X_THREAD.md     SUBMISSION.md
+  architecture.svg  ARCHITECTURE.md  PRIVACY_MODEL.md  LIMITATIONS.md  EVIDENCE.md
+  DEMO_SCRIPT.md    VIDEO_SCRIPT.md  X_THREAD.md       SUBMISSION.md   screenshots/
 ```
 
 ## Quick start (local)
@@ -154,7 +191,7 @@ Requirements: Node.js ≥ 22.23.4, npm ≥ 10.
 # 1) contracts
 npm install
 npm run compile
-npm test                      # 15 Hardhat 3 tests on the FHEVM cleartext stack
+npm test                      # 22 Hardhat 3 tests on the FHEVM cleartext stack
 
 # 2) web app (dev)
 cd web
@@ -177,20 +214,24 @@ node scripts/deploy.mjs             # deploy BlindLedgerAttestation
 node scripts/verify-sourcify.mjs    # verify source on Sourcify — exact match; Sourcify also submits it to BscScan
 #   (alternative: npm run verify:bscTestnet -- <address> with ETHERSCAN_API_KEY in .env)
 node scripts/seed-demo.mjs          # seed fund #1 (full flow) + fund #2 (setup)
+node scripts/deploy-gate.mjs        # deploy the AttestationGate example
 node scripts/collect-evidence.mjs   # rebuild per-fund evidence from logs
-node scripts/export-frontend.mjs    # write ABI + deployment + demo accounts into web/
+node scripts/export-frontend.mjs    # write ABIs + deployment + demo accounts into web/
 node scripts/write-evidence-doc.mjs # regenerate docs/EVIDENCE.md
 ```
 
 Frontend deployment: push to `main`; `.github/workflows/deploy-pages.yml` builds `web/` and publishes it
 to GitHub Pages. `vite.config.ts` uses a relative base so it also works under a project sub-path.
 
-## Test coverage (15 tests, `npm test`)
+## Test coverage (22 tests, `npm test`)
+
+**BlindLedgerAttestation — 18 tests**
 
 - Fund creation & policy validation; manager-only custodian / auditor management (max 5 custodians,
-  ≥ 2 submitting custodians required before attest).
+  ≥ 2 submitting custodians required before attest; removed-then-readded custodians are not duplicated).
 - Encrypted asset submissions by whitelisted custodians; resubmission replaces (no double counting);
-  manager-only encrypted liabilities; frozen inputs after `attest()`.
+  manager-only encrypted liabilities; **ciphertext produced for another account is rejected** (input
+  proof binding); aggregate access goes only to the auditor set at attest time.
 - Policy logic: passing demo fund, solvency failure, liquidity failure, concentration failure, equality
   at every threshold.
 - ACL privacy: a custodian decrypts only its own lines (manager, auditor, other custodians and outsiders
@@ -198,8 +239,16 @@ to GitHub Pages. `vite.config.ts` uses a relative base so it also works under a 
 - Publication: only the overall bit becomes publicly decryptable; KMS proof verified on-chain; forged
   verdict rejected; double finalize rejected; FAIL verdict published correctly.
 
-Gas measured on BSC testnet: deploy 2,650,024 · submitAsset 437k–489k · setLiabilities 316,640 ·
-attest (3 custodians) 1,328,802 · publish 87,786 · finalizePublish 381,051.
+**AttestationGate — 4 integration tests**
+
+- Denies unknown funds and funds without a published (finalized) attestation.
+- Approves a finalized compliant fund and emits `BorrowApproved`.
+- Rejects a fund whose published verdict is FAIL.
+- Rejects a verdict older than the gate's staleness window.
+
+Gas measured on BSC testnet: BlindLedgerAttestation deploy 2,650,024 · AttestationGate deploy 372,942 ·
+submitAsset 437k–489k · setLiabilities 316,640 · attest (3 custodians) 1,328,802 · publish 87,786 ·
+finalizePublish 381,051.
 
 ## Tech stack
 
@@ -225,7 +274,7 @@ attest (3 custodians) 1,328,802 · publish 87,786 · finalizePublish 381,051.
 
 | Requirement | Where |
 |---|---|
-| Functioning BSC testnet deployment + live web demo | contract `0x71d3…a129`, app link above, funds #1–#3 |
+| Functioning BSC testnet deployment + live web demo | registry `0x71d3…a129`, gate `0x4757…73ef`, live app, funds #1–#3 |
 | Smart contract + frontend code + docs | this repository, `contracts/`, `web/`, `docs/` |
 | 3-minute video pitch | [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) (recording script) |
 | X thread / article introducing the project | [docs/X_THREAD.md](docs/X_THREAD.md) |

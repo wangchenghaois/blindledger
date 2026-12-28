@@ -5,6 +5,8 @@ export const DEPLOYMENT = {
   "deployBlock": 151029201,
   "demoFundId": 1,
   "playFundId": 3,
+  "gateAddress": "0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef",
+  "gateMaxAttestationAge": 0,
   "evidenceByFund": {
     "1": [
       {

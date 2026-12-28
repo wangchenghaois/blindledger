@@ -646,4 +646,78 @@ void describe('BlindLedgerAttestation', async function () {
     assert.equal(empty[1], false);
     await assert.rejects(contract.read.getFund([999n]));
   });
+
+  void it('rejects an encrypted input that was produced for another account', async function () {
+    const contract = await deploy();
+    const fundId = await createFund(contract);
+    await addCustodian(contract, fundId, custodianA);
+
+    // Ciphertext + input proof are bound to custodianB. Custodian A must not be able to submit them.
+    const foreign = await fhevm.helpers.encryptUint64({
+      value: 100n * UNIT,
+      contractAddress: contract.address,
+      userAddress: custodianB.account.address,
+    });
+    await assert.rejects(
+      send(
+        contract.write.submitAsset([fundId, 0, foreign.externalEuint64, foreign.inputProof], {
+          account: custodianA.account,
+        }),
+      ),
+    );
+    assert.equal(await contract.read.custodianSubmitted([fundId, custodianA.account.address]), false);
+  });
+
+  void it('grants aggregate access only to the auditor set at attest time', async function () {
+    const contract = await deploy();
+    const fundId = await createFund(contract);
+    await addCustodian(contract, fundId, custodianA);
+    await addCustodian(contract, fundId, custodianB);
+
+    // The manager first names `extra` as auditor, then replaces it with `auditor` before attesting.
+    await setAuditor(contract, fundId, extra.account.address);
+    await setAuditor(contract, fundId, auditor.account.address);
+
+    await submit(contract, fundId, custodianA, 0, 3_000_000n * UNIT);
+    await submit(contract, fundId, custodianB, 1, 3_000_000n * UNIT);
+    await setLiabilities(contract, fundId, 2_000_000n * UNIT);
+    await attest(contract, fundId);
+
+    // The final auditor decrypts aggregates and checks.
+    assert.deepEqual(await decryptChecks(contract, fundId, auditor), [true, true, true, true]);
+    const totals = await contract.read.getTotals([fundId]);
+
+    // The earlier auditor was never granted anything on the attestation handles.
+    await assert.rejects(
+      fhevm.helpers.decryptUint64({
+        euint64: totals[0],
+        contractAddress: contract.address,
+        userAddress: extra.account.address,
+      }),
+    );
+    const checks = await contract.read.getChecks([fundId]);
+    await assert.rejects(
+      fhevm.helpers.decryptBool({
+        ebool: checks[0],
+        contractAddress: contract.address,
+        userAddress: extra.account.address,
+      }),
+    );
+  });
+
+  void it('does not duplicate a removed-then-readded custodian in the custodian list', async function () {
+    const contract = await deploy();
+    const fundId = await createFund(contract);
+    await addCustodian(contract, fundId, custodianA);
+    await addCustodian(contract, fundId, custodianA, false);
+    await addCustodian(contract, fundId, custodianA);
+    await addCustodian(contract, fundId, custodianA, false);
+    await addCustodian(contract, fundId, custodianA);
+
+    const list = await contract.read.getCustodians([fundId]);
+    assert.equal(list.length, 1);
+    assert.equal(list[0].toLowerCase(), custodianA.account.address.toLowerCase());
+    const fund = await contract.read.getFund([fundId]);
+    assert.equal(fund.custodianCount, 1);
+  });
 });

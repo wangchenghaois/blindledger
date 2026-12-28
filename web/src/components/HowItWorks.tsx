@@ -1,4 +1,4 @@
-import { CONTRACT_ADDRESS, IS_DEPLOYED, addressUrl } from '../config';
+import { CONTRACT_ADDRESS, GATE_ADDRESS, IS_DEPLOYED, IS_GATE_DEPLOYED, addressUrl } from '../config';
 import { shortAddr } from '../lib/format';
 import { IconCheck, IconExternal, IconShield, IconX } from './icons';
 
@@ -192,6 +192,14 @@ require(
             <code>isCompliant</code> is <code>true</code> only when a KMS-verified published verdict exists and all three
             policy checks passed. <code>getAttestation(fundId)</code> returns <code>(published, compliant, publishedAt)</code>.
           </p>
+          {IS_GATE_DEPLOYED && (
+            <p className="muted small">
+              A working consumer is live on testnet: <strong>AttestationGate</strong> at{' '}
+              <code>{shortAddr(GATE_ADDRESS, 6)}</code> exposes <code>checkBorrow(fundId)</code> /{' '}
+              <code>borrow(fundId, amount)</code> and optionally enforces a staleness window. The <em>Verify a fund</em>{' '}
+              page calls it for you — fund #1 returns allowed, fund #3 is denied with “no published attestation”.
+            </p>
+          )}
           {IS_DEPLOYED && (
             <a className="text-link" href={addressUrl(CONTRACT_ADDRESS)} target="_blank" rel="noreferrer">
               Contract on BscScan: <span className="mono">{shortAddr(CONTRACT_ADDRESS, 6)}</span> <IconExternal size={12} />
@@ -249,7 +257,7 @@ require(
         </div>
         <div>
           <span className="eyebrow light">Tests</span>
-          <span>15 Hardhat tests covering policy logic, ACL refusals and KMS-verified publication</span>
+          <span>22 Hardhat tests (core contract + AttestationGate) covering policy logic, ACL refusals, KMS-verified publication and lender gating</span>
         </div>
       </section>
     </div>

@@ -21,6 +21,7 @@ role switcher at the top of the Fund room.
 | 5 | Auditor | Switch role to **Auditor** → **Decrypt totals & checks** | Totals and checks decrypt (auditor is on the ACL) |
 | 6 | Auditor | **Try decrypt** on Custodian A's line | Refused — the auditor never sees individual lines |
 | 7 | Any | Open **Verify a fund** in the top navigation | Wallet-free page: big **PASS**, `isCompliant(1) → true`, `getAttestation(1)` tuple, BscScan link |
+| 8 | Any | On the Verify page, look at the **Example lender gate · AttestationGate** box | `checkBorrow(1) → (true, "ok")` — *a loan to this fund would be allowed*. Check fund #3 instead: `checkBorrow(3) → (false, "no published attestation")` — denied |
 
 ## Part B — Run the entire flow live (`#3 Harbour Bridge Trade Finance SPV`, Setup)
 

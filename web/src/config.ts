@@ -10,6 +10,8 @@ export const CONTRACT_ADDRESS = DEPLOYMENT.address as `0x${string}`;
 export const IS_DEPLOYED = CONTRACT_ADDRESS !== '0x0000000000000000000000000000000000000000';
 export const DEMO_FUND_ID = BigInt(DEPLOYMENT.demoFundId || 0);
 export const PLAY_FUND_ID = BigInt(DEPLOYMENT.playFundId || 0);
+export const GATE_ADDRESS = (DEPLOYMENT.gateAddress ?? '0x0000000000000000000000000000000000000000') as `0x${string}`;
+export const IS_GATE_DEPLOYED = GATE_ADDRESS !== '0x0000000000000000000000000000000000000000';
 
 export const txUrl = (hash: string) => `${EXPLORER}/tx/${hash}`;
 export const addressUrl = (address: string) => `${EXPLORER}/address/${address}`;

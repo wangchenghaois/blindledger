@@ -56,8 +56,9 @@ and published PASS with 3 custodians (14 transactions, all linked in `docs/EVIDE
 Bridge Trade Finance SPV" is left in Setup for the interactive walkthrough. The static Vite + React app
 provides Demo Mode (five testnet-only burner wallets, no wallet extension needed), role-specific panels,
 live user decryption through Zama's SDK, ACL refusal demos, wallet-free public verification, and an
-on-chain evidence list. 15 Hardhat 3 tests cover policy logic, threshold edges, ACL refusals and
-KMS-verified publication; CI runs on every push.
+on-chain evidence list. 22 Hardhat 3 tests cover policy logic, threshold edges, ACL refusals,
+input-proof binding, KMS-verified publication and an `AttestationGate` lender-integration example
+(deployed at `0x47574b6080e402b2a9ce1a8b57a417c4d82d73ef`); CI runs on every push.
 
 **Honest limits.** Participation and timing are public. Inputs are self-reported by custodians (the
 contract proves arithmetic, not real-world custody). ACL grants cannot be revoked for handles already

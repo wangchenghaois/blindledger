@@ -15,6 +15,17 @@ writeFileSync(
   'utf8',
 );
 
+// 1b) Example lender gate ABI
+const gateArtifactPath = 'artifacts/contracts/AttestationGate.sol/AttestationGate.json';
+if (existsSync(gateArtifactPath)) {
+  const gateArtifact = JSON.parse(readFileSync(gateArtifactPath, 'utf8'));
+  writeFileSync(
+    'web/src/contracts/gateAbi.ts',
+    `// AUTO-GENERATED from artifacts/contracts/AttestationGate.sol/AttestationGate.json\nexport const ATTESTATION_GATE_ABI = ${JSON.stringify(gateArtifact.abi, null, 2)} as const;\n`,
+    'utf8',
+  );
+}
+
 // 2) Demo accounts (testnet-only burner wallets for Demo Mode; never the deployer)
 const accounts = JSON.parse(readFileSync('deployments/local-accounts.json', 'utf8'));
 const demo = [
@@ -49,6 +60,8 @@ writeFileSync(
       deployBlock: deployment.deployBlock ?? 0,
       demoFundId: deployment.demoFundId ?? 0,
       playFundId: deployment.playFundId ?? 0,
+      gateAddress: deployment.gate?.address ?? '0x0000000000000000000000000000000000000000',
+      gateMaxAttestationAge: deployment.gate?.maxAttestationAge ?? 0,
       evidenceByFund: deployment.evidenceByFund ?? {},
       explorer: 'https://testnet.bscscan.com',
     },

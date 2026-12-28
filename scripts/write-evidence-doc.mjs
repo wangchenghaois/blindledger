@@ -30,6 +30,7 @@ let md = `# On-chain evidence (BNB Smart Chain testnet · chainId 97)
 | Deployed at | ${dep.deployedAt} |
 | Source verification | **Verified — Exact Match on BscScan testnet** (compiler 0.8.27, optimizer 200 runs, cancun) · also verified on Sourcify (chain 97, exact match) |
 | Verification links | [BscScan #code](https://testnet.bscscan.com/address/${dep.address}#code) · [Sourcify repo](https://repo.sourcify.dev/contracts/full_match/97/${dep.address}/) |
+${dep.gate ? `| **Lender gate example** (\`AttestationGate\`) | ${addrLink(dep.gate.address)} — deployed by tx ${txLink(dep.gate.deployTxHash)} (block ${dep.gate.deployBlock}, gas ${dep.gate.deployGasUsed}, \`maxAttestationAge = ${dep.gate.maxAttestationAge}\`) |` : ''}
 | Zama FHEVM preset | \`bscTestnet\` from \`@zama-fhe/sdk/chains\` (ACL \`0x9Adac873Ae2f737AF011f0778305Cff0B220ac36\`, KMS verifier \`0x1F7CAD0c05fDED5F988683AdfDB4F242b310cdcB\`) |
 
 ## Testnet-only Demo Mode accounts (burner wallets, no real value)
@@ -85,16 +86,27 @@ getFund(3)        // -> setup: 3 custodians whitelisted, 0 submitted
 
 ## Test suite
 
-\`npm test\` runs **15 Hardhat tests** (FHEVM cleartext stack) covering:
+\`npm test\` runs **22 Hardhat tests** (FHEVM cleartext stack) covering:
 
-- fund creation & policy validation; manager-only custodian / auditor management (max 5 custodians, 2 minimum submitters)
-- encrypted asset submission by whitelisted custodians, resubmission replaces (no double counting), manager-only encrypted liabilities
-- frozen inputs after \`attest()\`
+- fund creation & policy validation; manager-only custodian / auditor management (max 5 custodians, 2 minimum submitters; removed-then-readded custodians are not duplicated)
+- encrypted asset submission by whitelisted custodians, resubmission replaces (no double counting), manager-only encrypted liabilities; ciphertext produced for another account is rejected (input proof binding)
+- frozen inputs after \`attest()\`; aggregate access goes only to the auditor set at attest time
 - policy logic: passing demo fund, solvency failure, liquidity failure, concentration failure, equality at every threshold
 - ACL privacy: a custodian decrypts only its own lines (manager, auditor, other custodians and outsiders are refused); only manager + auditor decrypt aggregates; outsiders refused
-- publication: only the overall bit becomes publicly decryptable; KMS proof verified on-chain; forged verdict rejected; double finalize rejected; FAIL verdict published correctly.
+- publication: only the overall bit becomes publicly decryptable; KMS proof verified on-chain; forged verdict rejected; double finalize rejected; FAIL verdict published correctly
+- **AttestationGate (lender integration, 4 tests):** denies unknown / unpublished funds, approves a finalized compliant fund and emits \`BorrowApproved\`, rejects a published FAIL verdict, and rejects a verdict older than the gate's staleness window.
 
-> Gas notes (BSC testnet, measured in seed transactions): deploy 2,650,024 · submitAsset 437k–489k · setLiabilities 316,640 · attest (3 custodians) 1,328,802 · publish 87,786 · finalizePublish 381,051.
+> Gas notes (BSC testnet, measured in seed transactions): BlindLedgerAttestation deploy 2,650,024 · AttestationGate deploy 372,942 · submitAsset 437k–489k · setLiabilities 316,640 · attest (3 custodians) 1,328,802 · publish 87,786 · finalizePublish 381,051.
+
+## Lender gate live checks (AttestationGate)
+
+${dep.gate ? `Deployed at ${addrLink(dep.gate.address)} — see ${txLink(dep.gate.deployTxHash)}. Read with \`checkBorrow(fundId)\` on BscScan testnet or on the Verify page.` : ''}
+
+| Fund | \`registry.isCompliant(fundId)\` | \`gate.checkBorrow(fundId)\` |
+|---|---|---|
+| #1 Northwind Credit Fund I | \`true\` | \`(true, "ok")\` |
+| #2 Meridian Trade Finance SPV | \`true\` | \`(true, "ok")\` |
+| #3 Harbour Bridge Trade Finance SPV | \`false\` | \`(false, "no published attestation")\` |
 `;
 
 mkdirSync('docs', { recursive: true });

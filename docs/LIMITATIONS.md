@@ -59,8 +59,12 @@ would need to go further.
    verdict is finalised whenever a client can fetch the proof (`finalizePublish` is permissionless).
 3. **Testnet only.** The contract is deployed on BNB Smart Chain **testnet**. No mainnet deployment, no
    real funds. Zama's mainnet on BNB Chain is planned for 2027.
-4. **No audit.** The contract is small (~330 lines) and covered by 15 Hardhat tests, but has not been
-   independently audited. Do not use with real value.
+4. **No audit.** The contracts are small (~330 lines core + ~70 lines example gate) and covered by 22
+   Hardhat tests (18 core + 4 AttestationGate integration), but have not been independently audited. Do
+   not use with real value.
+5. **AttestationGate is an example, not a lending pool.** It demonstrates the consumption pattern
+   (`getAttestation` → allow/deny, optional staleness window) and holds no funds; it is not a credit
+   assessment of the fund itself.
 
 ## 4. Frontend / Demo Mode caveats
 

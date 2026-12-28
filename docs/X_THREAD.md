@@ -52,18 +52,19 @@ watch the KMS refuse.
 **5/8**
 Live on BNB Smart Chain testnet — all of this is real:
 
-📄 Contract (verified): https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129
+📄 Contract (verified, Exact Match on BscScan): https://testnet.bscscan.com/address/0x71d391d58e4bf077f76c2e449bae1bb75324a129
 🏦 Fund #1 "Northwind Credit Fund I" → attested, published: **PASS** (`isCompliant(1) → true`)
 🏦 Fund #2 "Meridian Trade Finance SPV" → full flow completed live through the web app: **PASS**
 🧪 Fund #3 → left in Setup so you can run the whole flow yourself in Demo Mode
+🔌 `AttestationGate` (lender example, `0x4757…73ef`): `checkBorrow(1) → allowed`, `checkBorrow(3) → denied — no published attestation`
 
 Every tx hash: https://github.com/wangchenghaois/blindledger/blob/main/docs/EVIDENCE.md
 
 **6/8**
 What's in the repo:
-• 1 Solidity contract (Solidity 0.8.27 + @fhevm/solidity 0.14.9 on Zama's `bscTestnet` config)
-• 15 Hardhat 3 tests on the FHEVM stack — policy logic, threshold edges, ACL refusals, forged-verdict rejection
-• Static React app (Vite + viem + @zama-fhe/sdk) — Demo Mode, role panels, live decrypts, wallet-free public verifier
+• 2 Solidity contracts: BlindLedgerAttestation (Solidity 0.8.27 + @fhevm/solidity 0.14.9 on Zama's `bscTestnet` config) + AttestationGate (lender integration example)
+• 22 Hardhat 3 tests on the FHEVM stack — policy logic, threshold edges, ACL refusals, input-proof binding, forged-verdict rejection, lender gate allow/deny/stale
+• Static React app (Vite + viem + @zama-fhe/sdk) — Demo Mode, role panels, live decrypts, wallet-free public verifier with live gate check
 • Deploy / seed / evidence scripts, CI + GitHub Pages workflow
 
 https://github.com/wangchenghaois/blindledger

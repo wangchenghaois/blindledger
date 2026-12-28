@@ -1,11 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CONTRACT_ADDRESS, IS_DEPLOYED, addressUrl, DEMO_FUND_ID, PLAY_FUND_ID } from '../config';
+import {
+  CONTRACT_ADDRESS,
+  IS_DEPLOYED,
+  IS_GATE_DEPLOYED,
+  GATE_ADDRESS,
+  addressUrl,
+  DEMO_FUND_ID,
+  PLAY_FUND_ID,
+} from '../config';
 import {
   fetchAttestation,
   fetchFund,
   fetchIsCompliant,
   type FundInfo,
 } from '../lib/contract';
+import { fetchGateCheck, type GateCheck } from '../lib/gate';
 import { formatBps, formatTime, shortAddr } from '../lib/format';
 import { Badge, IconCheck, IconExternal, IconLock, IconShield, IconSpinner, IconX } from './icons';
 
@@ -15,6 +24,7 @@ type Lookup = {
   fund?: FundInfo;
   attestation?: { published: boolean; compliant: boolean; publishedAt: bigint };
   isCompliant?: boolean;
+  gate?: GateCheck | null;
 };
 
 type Props = {
@@ -37,12 +47,13 @@ export function VerifyView({ funds, initialFundId, onOpenRoom }: Props) {
     setLookup({ loading: true });
     try {
       const id = BigInt(trimmed);
-      const [fund, attestation, compliant] = await Promise.all([
+      const [fund, attestation, compliant, gate] = await Promise.all([
         fetchFund(id),
         fetchAttestation(id),
         fetchIsCompliant(id),
+        fetchGateCheck(id),
       ]);
-      setLookup({ loading: false, fund, attestation, isCompliant: compliant });
+      setLookup({ loading: false, fund, attestation, isCompliant: compliant, gate });
     } catch (e) {
       setLookup({ loading: false, error: 'No fund found with that ID on BNB testnet.' });
     }
@@ -216,6 +227,22 @@ export function VerifyView({ funds, initialFundId, onOpenRoom }: Props) {
                   </p>
                 </>
               )}
+              <div className={`gate-box ${lookup.gate?.allowed ? 'is-allowed' : 'is-denied'}`}>
+                <span className="eyebrow">Example lender gate · AttestationGate</span>
+                {lookup.gate ? (
+                  <>
+                    <strong>{lookup.gate.allowed ? 'A loan to this fund would be allowed' : 'A loan to this fund would be denied'}</strong>
+                    <code>checkBorrow({fund.id.toString()}) → ({String(lookup.gate.allowed)}, &quot;{lookup.gate.reason}&quot;)</code>
+                  </>
+                ) : (
+                  <span className="muted small">Gate contract not available on this network.</span>
+                )}
+                {IS_GATE_DEPLOYED && (
+                  <a className="text-link" href={addressUrl(GATE_ADDRESS)} target="_blank" rel="noreferrer">
+                    Gate contract: <span className="mono">{shortAddr(GATE_ADDRESS, 6)}</span> <IconExternal size={11} />
+                  </a>
+                )}
+              </div>
               {onOpenRoom && (
                 <button className="btn btn-dark" onClick={() => onOpenRoom(fund.id)}>
                   Open fund room →

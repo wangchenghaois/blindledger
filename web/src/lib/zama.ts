@@ -53,7 +53,7 @@ export async function decryptUserValues(
     return result as Record<string, bigint | boolean | string | undefined>;
   } catch (err) {
     const text = `${err instanceof Error ? err.message : String(err)} ${String((err as { cause?: unknown })?.cause ?? '')}`;
-    if (!/must not be in the future|requestValidity/i.test(text)) throw err;
+    if (!/must not be in the future|requestValidity|startTimestamp is set in the future/i.test(text)) throw err;
     // The SDK stamps the user-decrypt permit with the local clock (Math.floor(Date.now()/1000)).
     // If this device's clock runs even ~1 s ahead of Zama's relayer, the relayer rejects it as
     // "Timestamp must not be in the future". Retry once with a clock safely in the past.

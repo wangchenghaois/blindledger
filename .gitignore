@@ -23,3 +23,14 @@ tmp
 coverage.json
 pnpm-lock.yaml
 yarn.lock
+
+# local secrets & generated account files
+.env
+.env.*
+!.env.example
+web/.env*
+!web/.env.example
+deployments/local-accounts.json
+web/node_modules
+web/dist
+web/.vite

@@ -1,25 +1,19 @@
 {
-  "name": "fhevm-hardhat-template",
-  "version": "0.0.0",
-  "description": "Hardhat v3 based template for developing FHEVM Solidity smart contracts",
+  "name": "blindledger",
+  "version": "0.1.0",
+  "description": "BlindLedger — confidential solvency & risk-policy attestations for private funds on BNB Smart Chain (Zama FHEVM)",
   "private": true,
-  "license": "BSD-3-Clause-Clear",
+  "license": "MIT",
   "type": "module",
-  "homepage": "https://github.com/zama-ai/fhevm-hardhat-template",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/zama-ai/fhevm-hardhat-template.git"
-  },
   "keywords": [
     "fhevm",
     "zama",
-    "eth",
-    "ethereum",
-    "dapps",
-    "wallet",
-    "web3",
-    "typescript",
-    "hardhat"
+    "fhe",
+    "bnb-chain",
+    "privacy",
+    "attestation",
+    "solvency",
+    "web3"
   ],
   "engines": {
     "node": ">=22.23.4",
@@ -33,15 +27,15 @@
     "chain": "hardhat node --network hardhatMainnet",
     "clean": "rimraf ./artifacts ./cache ./coverage ./dist ./ignition/deployments ./*.tsbuildinfo",
     "compile": "hardhat build",
-    "deploy:localhost": "hardhat ignition deploy --network localhost ignition/modules/FHECounter.ts",
-    "deploy:sepolia": "hardhat ignition deploy --network sepolia ignition/modules/FHECounter.ts",
+    "deploy:localhost": "hardhat ignition deploy --network localhost ignition/modules/BlindLedgerAttestation.ts",
+    "deploy:bscTestnet": "hardhat ignition deploy --network bscTestnet ignition/modules/BlindLedgerAttestation.ts",
     "lint": "npm run lint:ts && npm run prettier:check",
     "lint:ts": "eslint .",
     "prettier:check": "prettier --check \"**/*.{js,json,md,ts,yml}\"",
     "prettier:write": "prettier --write \"**/*.{js,json,md,ts,yml}\"",
     "test": "hardhat test",
     "test:coverage": "hardhat test --coverage",
-    "verify:sepolia": "hardhat verify --network sepolia"
+    "verify:bscTestnet": "hardhat verify --network bscTestnet"
   },
   "dependencies": {
     "@fhevm/solidity": "^0.14.9",

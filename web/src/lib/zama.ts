@@ -20,7 +20,9 @@ export function createZamaSdk(walletClient: WalletClient): ZamaSDK {
     chains: [FHE_CHAIN],
     publicClient,
     walletClient,
-    relayers: { [FHE_CHAIN.id]: web() },
+    // The static host has no COOP/COEP headers, so threaded workers (SharedArrayBuffer) are unavailable.
+    // Encrypting on the main thread avoids the worker's ~10 s startup timeout before falling back.
+    relayers: { [FHE_CHAIN.id]: web({ offloadEncrypt: false }) },
   });
   return new ZamaSDK(config);
 }

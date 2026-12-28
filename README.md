@@ -132,6 +132,7 @@ scripts/
   collect-evidence.mjs           # rebuild per-fund tx evidence from contract logs
   export-frontend.mjs            # export ABI + deployment + demo accounts into web/
   verify-state.mjs               # read on-chain state (no keys needed)
+  verify-sourcify.mjs            # verify the deployed source on Sourcify (also submits to BscScan; no API key)
   write-evidence-doc.mjs         # generate docs/EVIDENCE.md
 web/                             # Vite + React + TypeScript app (Demo Mode + public verifier)
   src/lib/zama.ts                # Zama SDK: encrypt, user-decrypt, public-decrypt
@@ -173,7 +174,8 @@ node scripts/generate-wallets.mjs   # generates a fresh deployer + 5 testnet-onl
 #      official Telegram support bot @bnbchain_official_bot:
 #      "I would like to get tBNB to my wallet 0x..."   (no mainnet balance required)
 node scripts/deploy.mjs             # deploy BlindLedgerAttestation
-npm run verify:bscTestnet -- <address>   # verify source on BscScan (needs ETHERSCAN_API_KEY)
+node scripts/verify-sourcify.mjs    # verify source on Sourcify — exact match; Sourcify also submits it to BscScan
+#   (alternative: npm run verify:bscTestnet -- <address> with ETHERSCAN_API_KEY in .env)
 node scripts/seed-demo.mjs          # seed fund #1 (full flow) + fund #2 (setup)
 node scripts/collect-evidence.mjs   # rebuild per-fund evidence from logs
 node scripts/export-frontend.mjs    # write ABI + deployment + demo accounts into web/

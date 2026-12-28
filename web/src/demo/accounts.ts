@@ -1,8 +1,9 @@
 // AUTO-GENERATED testnet-only burner wallets for the public Demo Mode.
 // These keys hold BNB Smart Chain TESTNET faucet funds only and have NO real value.
 // Never send real assets to these addresses.
+export type DemoRole = 'manager' | 'custodianA' | 'custodianB' | 'custodianC' | 'auditor';
 export interface DemoAccount {
-  role: 'manager' | 'custodianA' | 'custodianB' | 'custodianC' | 'auditor';
+  role: DemoRole;
   label: string;
   address: `0x${string}`;
   privateKey: `0x${string}`;

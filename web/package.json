@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
     "@tanstack/react-query": "^5.109.0",
     "@zama-fhe/react-sdk": "^3.10.0",
     "@zama-fhe/sdk": "^3.10.0",

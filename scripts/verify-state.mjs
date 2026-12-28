@@ -1,0 +1,16 @@
+﻿import { readFileSync } from "node:fs";
+import { createPublicClient, http, formatEther } from "viem";
+import { bscTestnet } from "viem/chains";
+const artifact = JSON.parse(readFileSync("artifacts/contracts/BlindLedgerAttestation.sol/BlindLedgerAttestation.json", "utf8"));
+const dep = JSON.parse(readFileSync("deployments/bsc-testnet.json", "utf8"));
+const c = createPublicClient({ chain: bscTestnet, transport: http("https://bsc-testnet-dataseed.bnbchain.org") });
+const addr = dep.address;
+const att1 = await c.readContract({ address: addr, abi: artifact.abi, functionName: "getAttestation", args: [1n] });
+const comp1 = await c.readContract({ address: addr, abi: artifact.abi, functionName: "isCompliant", args: [1n] });
+const f1 = await c.readContract({ address: addr, abi: artifact.abi, functionName: "getFund", args: [1n] });
+const f2 = await c.readContract({ address: addr, abi: artifact.abi, functionName: "getFund", args: [2n] });
+console.log("Fund1 attestation:", att1.map(String).join(", "), "| isCompliant(1):", comp1);
+console.log("Fund1 name:", f1.name ?? f1[2], "| attested:", f1.attested ?? f1[8], "| published:", f1.published ?? f1[10]);
+console.log("Fund2 name:", f2.name ?? f2[2], "| attested:", f2.attested ?? f2[8], "| custodianCount:", f2.custodianCount ?? f2[13], "| submitted:", f2.submittedCount ?? f2[14]);
+for (const [k, a] of Object.entries(dep.demoAccounts)) console.log(k.padEnd(12), a, formatEther(await c.getBalance({ address: a })), "tBNB");
+console.log("deployer    ", dep.deployer, formatEther(await c.getBalance({ address: dep.deployer })), "tBNB");

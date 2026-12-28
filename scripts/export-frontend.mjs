@@ -31,7 +31,7 @@ const demo = [
 }));
 writeFileSync(
   'web/src/demo/accounts.ts',
-  `// AUTO-GENERATED testnet-only burner wallets for the public Demo Mode.\n// These keys hold BNB Smart Chain TESTNET faucet funds only and have NO real value.\n// Never send real assets to these addresses.\nexport interface DemoAccount {\n  role: 'manager' | 'custodianA' | 'custodianB' | 'custodianC' | 'auditor';\n  label: string;\n  address: \`0x\${string}\`;\n  privateKey: \`0x\${string}\`;\n}\n\nexport const DEMO_ACCOUNTS: DemoAccount[] = ${JSON.stringify(demo, null, 2)};\n`,
+  `// AUTO-GENERATED testnet-only burner wallets for the public Demo Mode.\n// These keys hold BNB Smart Chain TESTNET faucet funds only and have NO real value.\n// Never send real assets to these addresses.\nexport type DemoRole = 'manager' | 'custodianA' | 'custodianB' | 'custodianC' | 'auditor';\nexport interface DemoAccount {\n  role: DemoRole;\n  label: string;\n  address: \`0x\${string}\`;\n  privateKey: \`0x\${string}\`;\n}\n\nexport const DEMO_ACCOUNTS: DemoAccount[] = ${JSON.stringify(demo, null, 2)};\n`,
   'utf8',
 );
 
@@ -49,6 +49,7 @@ writeFileSync(
       deployBlock: deployment.deployBlock ?? 0,
       demoFundId: deployment.demoFundId ?? 0,
       playFundId: deployment.playFundId ?? 0,
+      evidenceByFund: deployment.evidenceByFund ?? {},
       explorer: 'https://testnet.bscscan.com',
     },
     null,
